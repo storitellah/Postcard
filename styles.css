@@ -536,3 +536,7 @@ details.more[open] > summary { margin-bottom: 6px; }
 .toast-act { margin-left: 10px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
 .w-num { flex: 0 0 62px; }
 .stage.dragover::after { content: "Drop on the card to swap its photo, anywhere else to add cards"; position: absolute; inset: 12px; border: 2px dashed var(--ink-3); border-radius: var(--r); display: grid; place-items: end center; padding-bottom: 60px; color: var(--ink-2); font-weight: 600; pointer-events: none; }
+
+/* Install app: shown only where the browser can install or add the app */
+.install-app{display:none}
+.can-install .install-app{display:block}

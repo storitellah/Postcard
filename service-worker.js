@@ -1,7 +1,7 @@
 /* Postcard Press — offline service worker.
    The page itself is fetched network-first (so a new release shows up on the
    next visit); everything else is cache-first. The app never uploads anything. */
-const CACHE = 'postcard-press-v2.0.0';
+const CACHE = 'postcard-press-v2.0.1';
 const SHELL = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   './vendor/exifr.lite.umd.js',
   './vendor/qrcode.bundle.js',
   './manifest.json',
+  './install.js',
   './favicon.svg',
   './icons/favicon-32.png',
   './icons/icon-192.png',
