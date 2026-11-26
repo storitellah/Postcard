@@ -1,7 +1,7 @@
-/* Postcard Press — offline service worker.
+/* Postcard Frame — offline service worker.
    The page itself is fetched network-first (so a new release shows up on the
    next visit); everything else is cache-first. The app never uploads anything. */
-const CACHE = 'postcard-press-v2.0.1';
+const CACHE = 'postcard-frame-v3.0.0';
 const SHELL = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const SHELL = [
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png',
+  './icons/ko-fi.webp',
 ];
 
 self.addEventListener('install', (event) => {

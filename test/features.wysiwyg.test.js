@@ -35,7 +35,7 @@ const frontHit = (page, key) => page.evaluate((k) => {
 
   /* layout gallery renders live canvases and applies on click */
   const tiles = await page.evaluate(() => ({ n: document.querySelectorAll('#tplGrid .tpl').length, canv: document.querySelectorAll('#tplGrid .tpl canvas').length }));
-  ok('Layout gallery shows all front layouts as live previews', tiles.n === 15 && tiles.canv >= 10, JSON.stringify(tiles));
+  ok('Layout gallery shows all front layouts as live previews', tiles.n === 21 && tiles.canv >= 10, JSON.stringify(tiles));
   await page.click('#tplGrid .tpl[data-id="split-diptych"]');
   await page.waitForTimeout(150);
   ok('Bug fix: diptych "second photo" control appears', await page.isVisible('#btnDiptychUpload'));

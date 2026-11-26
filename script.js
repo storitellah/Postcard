@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Postcard Press by Storitellah — script.js
+   Postcard Frame — script.js. Made by Brian Otieno (storitellah.com)
    Local-first postcard design studio.
    No frameworks · no tracking · everything stays on your device.
    ═══════════════════════════════════════════════════════════════ */
@@ -180,6 +180,51 @@ const FRONT_PRESETS = [
       show: { title: true, caption: true, website: false, project: false, copyright: false, logo: false } },
   },
   {
+    id: 'circle-window', name: 'Round Window', category: 'front', tag: 'Photo in a circle, title beside it',
+    usesAccent: true, accents: ['#efe7d8', '#1c1a17', '#d9502e', '#2f6f8f', '#e8b931'],
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".1"/><circle cx="12" cy="14" r="8" fill="currentColor" opacity=".55"/><line x1="23" y1="12" x2="35" y2="12" stroke-width="2.2"/><line x1="23" y1="17" x2="31" y2="17" stroke-width=".9"/>'),
+    front: { style: 'circle-window', borderW: 0, borderBottom: 0, borderColor: '#efe7d8', accent: '#efe7d8', fit: 'fill',
+      matHairline: false, captionStyle: 'serif', creditPlace: 'bottom-right', creditFormat: 'photo',
+      show: { title: true, caption: false, website: false, project: false, copyright: false, logo: false } },
+  },
+  {
+    id: 'arch-window', name: 'Arch', category: 'front', tag: 'Arched photo over an italic title',
+    usesAccent: true, accents: ['#2f4a3a', '#f4efe4', '#7a2e22', '#1f3550', '#1c1a17'],
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".2"/><path d="M14 20V10a6 6 0 0 1 12 0v10z" fill="currentColor" opacity=".6"/><line x1="15" y1="23" x2="25" y2="23" stroke-width="1.3"/>'),
+    front: { style: 'arch-window', borderW: 0, borderBottom: 0, borderColor: '#2f4a3a', accent: '#2f4a3a', fit: 'fill',
+      matHairline: false, captionStyle: 'serif', creditPlace: 'hidden', creditFormat: 'photo',
+      show: { title: true, caption: false, website: false, project: false, copyright: false, logo: false } },
+  },
+  {
+    id: 'ticket-stub', name: 'Ticket Stub', category: 'front', tag: 'Photo with a tear-off title stub',
+    usesAccent: true, accents: ['#c23b22', '#1c1a17', '#e8b931', '#1f4e5f', '#f4efe4'],
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".5"/><rect x="29" y="2.5" width="8.5" height="23" fill="currentColor"/><line x1="29" y1="4" x2="29" y2="24" stroke="#fff" stroke-dasharray="1 1.2" stroke-width=".9"/><line x1="33" y1="7" x2="33" y2="21" stroke="#fff" stroke-width="1.6"/>'),
+    front: { style: 'ticket-stub', borderW: 0, borderBottom: 0, borderColor: '#c23b22', accent: '#c23b22', fit: 'fill',
+      matHairline: false, captionStyle: 'sans', creditPlace: 'bottom-right', creditFormat: 'photo',
+      show: { title: true, caption: false, website: false, project: false, copyright: false, logo: false } },
+  },
+  {
+    id: 'postmarked', name: 'Postmarked', category: 'front', tag: 'Full bleed with a white postmark',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".5"/><circle cx="22" cy="9" r="4" stroke="#fff" stroke-width="1"/><path d="M27 7.5c1.5-1 3 1 4.5 0s3 1 4 0M27 10.5c1.5-1 3 1 4.5 0s3 1 4 0" stroke="#fff" stroke-width=".8"/><line x1="5" y1="21" x2="17" y2="21" stroke="#fff" stroke-width="1.8"/>'),
+    front: { style: 'postmarked', borderW: 0, borderBottom: 0, borderColor: '#111111', fit: 'fill',
+      matHairline: false, captionStyle: 'serif', creditPlace: 'bottom-right', creditFormat: 'photo',
+      show: { title: true, caption: false, website: false, project: false, copyright: false, logo: false } },
+  },
+  {
+    id: 'kraft-frame', name: 'Kraft Frame', category: 'front', tag: 'Brown paper border, typed caption',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="#c8a97e"/><rect x="5.5" y="5" width="29" height="13" fill="currentColor" opacity=".55"/><line x1="12" y1="22" x2="28" y2="22" stroke-width="1"/>'),
+    front: { style: 'gallery', borderW: 0.24, borderBottom: 0.36, borderColor: '#c8a97e', fit: 'fill',
+      matHairline: false, captionStyle: 'mono', creditPlace: 'center', creditFormat: 'photo',
+      show: { title: false, caption: true, website: false, project: false, copyright: false, logo: false } },
+  },
+  {
+    id: 'square-crop', name: 'Square Print', category: 'front', tag: 'Square photo on a white card',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".08"/><rect x="12.5" y="4.5" width="15" height="15" fill="currentColor" opacity=".55"/><line x1="15" y1="23" x2="25" y2="23" stroke-width="1"/>'),
+    front: { style: 'gallery', borderW: 0.22, borderBottom: 0.42, borderColor: '#ffffff', fit: 'fill', cropAspect: 1,
+      matHairline: false, captionStyle: 'serif', creditPlace: 'center', creditFormat: 'photo',
+      show: { title: false, caption: true, website: false, project: false, copyright: false, logo: false } },
+  },
+  {
     id: 'custom', name: 'Custom', category: 'front', tag: 'Your own border settings',
     thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".08"/><path d="M20 8v12M14 14h12" stroke-width="1.6" opacity=".6"/>'),
     front: null,   /* keeps current front values */
@@ -300,6 +345,160 @@ function pngWithDpi(buf, dpi = DPI) {
   const at = 8 + 25;
   const out = new Uint8Array(b.length + chunk.length);
   out.set(b.subarray(0, at)); out.set(chunk, at); out.set(b.subarray(at), at + chunk.length);
+  return out;
+}
+
+/* ═══════════════ Original photo metadata (Exif, XMP, IPTC) ═══════════════
+   Drawing a photo onto a canvas throws its metadata away, so the raw blocks
+   are copied out of the original file at import and written back into every
+   exported JPEG (APP1 Exif, APP1 XMP, APP13 IPTC) and PNG (eXIf, iTXt XMP).
+   The pixels are already upright in the export, so Orientation becomes 1,
+   the stale embedded thumbnail is dropped and pixel dimensions are updated. */
+const EXIF_HDR = [0x45, 0x78, 0x69, 0x66, 0, 0];                       /* "Exif\0\0" */
+const XMP_NS = 'http://ns.adobe.com/xap/1.0/\0';
+const IPTC_NS = 'Photoshop 3.0\0';
+const bytesStartWith = (b, at, sig) => { for (let i = 0; i < sig.length; i++) if (b[at + i] !== sig[i]) return false; return true; };
+const asciiBytes = (str) => Uint8Array.from(str, c => c.charCodeAt(0));
+const XMP_SIG = asciiBytes(XMP_NS), IPTC_SIG = asciiBytes(IPTC_NS);
+function u8ToB64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function b64ToU8(b64) { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+
+/* Pull the raw metadata blocks out of a JPEG or PNG file. Returns base64
+   strings so they survive project files and autosave untouched. */
+function readPhotoMeta(buf) {
+  const b = new Uint8Array(buf);
+  const out = {};
+  try {
+    if (b[0] === 0xFF && b[1] === 0xD8) {
+      let i = 2;
+      while (i + 4 <= b.length && b[i] === 0xFF) {
+        const marker = b[i + 1];
+        if (marker === 0xD8 || (marker >= 0xD0 && marker <= 0xD7) || marker === 0x01) { i += 2; continue; }
+        if (marker === 0xDA || marker === 0xD9) break;            /* image data starts */
+        const len = (b[i + 2] << 8) | b[i + 3];
+        const at = i + 4, payload = b.subarray(at, i + 2 + len);
+        if (marker === 0xE1 && !out.exif && bytesStartWith(b, at, EXIF_HDR)) out.exif = u8ToB64(payload);
+        else if (marker === 0xE1 && !out.xmp && bytesStartWith(b, at, XMP_SIG)) out.xmp = u8ToB64(payload.subarray(XMP_SIG.length));
+        else if (marker === 0xED && !out.iptc && bytesStartWith(b, at, IPTC_SIG)) out.iptc = u8ToB64(payload);
+        i += 2 + len;
+      }
+    } else if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) {
+      const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+      let i = 8;
+      while (i + 12 <= b.length) {
+        const len = dv.getUint32(i), type = String.fromCharCode(b[i + 4], b[i + 5], b[i + 6], b[i + 7]);
+        const data = b.subarray(i + 8, i + 8 + len);
+        if (type === 'eXIf' && !out.exif) { const e = new Uint8Array(6 + data.length); e.set(EXIF_HDR); e.set(data, 6); out.exif = u8ToB64(e); }
+        if (type === 'iTXt' && !out.xmp && bytesStartWith(data, 0, asciiBytes('XML:com.adobe.xmp\0'))) {
+          /* keyword\0 flag method lang\0 translated\0 text — only uncompressed is supported */
+          let k = 18; if (data[k] === 0) { k += 2; while (data[k] !== 0 && k < data.length) k++; k++; while (data[k] !== 0 && k < data.length) k++; k++; out.xmp = u8ToB64(data.subarray(k)); }
+        }
+        if (type === 'IDAT' || type === 'IEND') break;
+        i += 12 + len;
+      }
+    }
+  } catch (err) { console.warn('Metadata read skipped:', err); }
+  return Object.keys(out).length ? out : null;
+}
+
+/* Exif block → copy with Orientation 1, thumbnail removed and the new pixel size. */
+function patchExif(exifB64, w, h) {
+  const src = b64ToU8(exifB64);
+  const e = src.slice();
+  const T = 6;                                   /* TIFF header follows "Exif\0\0" */
+  const dv = new DataView(e.buffer);
+  const le = e[T] === 0x49;
+  const u16 = (o) => dv.getUint16(T + o, le), u32 = (o) => dv.getUint32(T + o, le);
+  const set16 = (o, v) => dv.setUint16(T + o, v, le), set32 = (o, v) => dv.setUint32(T + o, v, le);
+  if (!(e[T] === 0x49 || e[T] === 0x4D) || u16(2) !== 42) return null;
+  const tiffLen = e.length - T;
+  const walk = (ifd, onEntry) => {
+    if (!ifd || ifd + 2 > tiffLen) return -1;
+    const n = u16(ifd);
+    if (ifd + 2 + n * 12 + 4 > tiffLen) return -1;
+    for (let k = 0; k < n; k++) {
+      const o = ifd + 2 + k * 12;
+      onEntry(u16(o), u16(o + 2), o);
+    }
+    return ifd + 2 + n * 12;                     /* offset of the next-IFD pointer */
+  };
+  const setDim = (type, o, v) => { if (type === 3) { set16(o + 8, Math.min(v, 65535)); set16(o + 10, 0); } else if (type === 4) set32(o + 8, v); };
+  let exifIfd = 0;
+  const next = walk(u32(4), (tag, type, o) => {
+    if (tag === 0x0112 && type === 3) { set16(o + 8, 1); }
+    else if (tag === 0x8769) exifIfd = u32(o + 8);
+    else if (tag === 0x0100) setDim(type, o, w);
+    else if (tag === 0x0101) setDim(type, o, h);
+  });
+  if (next < 0) return null;
+  set32(next, 0);                                /* drop IFD1 (the original thumbnail) */
+  if (exifIfd) walk(exifIfd, (tag, type, o) => {
+    if (tag === 0xA002) setDim(type, o, w);
+    else if (tag === 0xA003) setDim(type, o, h);
+  });
+  return e;
+}
+function patchXmp(xmpB64, w, h) {
+  let x = new TextDecoder().decode(b64ToU8(xmpB64));
+  x = x.replace(/(tiff:Orientation=")\d+(")/g, '$11$2').replace(/(<tiff:Orientation>)\d+(<\/tiff:Orientation>)/g, '$11$2')
+       .replace(/(exif:PixelXDimension=")\d+(")/g, `$1${w}$2`).replace(/(exif:PixelYDimension=")\d+(")/g, `$1${h}$2`)
+       .replace(/(<exif:PixelXDimension>)\d+(<\/exif:PixelXDimension>)/g, `$1${w}$2`).replace(/(<exif:PixelYDimension>)\d+(<\/exif:PixelYDimension>)/g, `$1${h}$2`);
+  return new TextEncoder().encode(x);
+}
+/* Metadata to write for a card: the original blocks of its main photo. */
+function cardPhotoMeta(card) {
+  if (!card || state.export.keepMeta === false) return null;
+  const im = imageStore.get(card.imageId);
+  return (im && im.meta) || null;
+}
+function segment(marker, payload) {
+  if (payload.length + 2 > 0xFFFF) return null;   /* too big for one segment: leave it out */
+  const s = new Uint8Array(4 + payload.length);
+  s[0] = 0xFF; s[1] = marker; s[2] = (payload.length + 2) >> 8; s[3] = (payload.length + 2) & 0xFF;
+  s.set(payload, 4);
+  return s;
+}
+/* Insert metadata segments into a JPEG right after its JFIF APP0. */
+function jpegWithMeta(bytes, meta, w, h) {
+  if (!meta) return bytes;
+  const segs = [];
+  if (meta.exif) { const e = patchExif(meta.exif, w, h); if (e) segs.push(segment(0xE1, e)); }
+  if (meta.xmp) { const x = patchXmp(meta.xmp, w, h); const p = new Uint8Array(XMP_SIG.length + x.length); p.set(XMP_SIG); p.set(x, XMP_SIG.length); segs.push(segment(0xE1, p)); }
+  if (meta.iptc) segs.push(segment(0xED, b64ToU8(meta.iptc)));
+  const add = segs.filter(Boolean);
+  if (!add.length) return bytes;
+  const at = (bytes[2] === 0xFF && bytes[3] === 0xE0) ? 4 + ((bytes[4] << 8) | bytes[5]) : 2;
+  const total = add.reduce((n, s) => n + s.length, 0);
+  const out = new Uint8Array(bytes.length + total);
+  out.set(bytes.subarray(0, at)); let o = at;
+  for (const s of add) { out.set(s, o); o += s.length; }
+  out.set(bytes.subarray(at), o);
+  return out;
+}
+function pngChunk(type, data) {
+  const c = new Uint8Array(12 + data.length);
+  const dv = new DataView(c.buffer);
+  dv.setUint32(0, data.length);
+  c.set(asciiBytes(type), 4); c.set(data, 8);
+  dv.setUint32(8 + data.length, crc32(c.subarray(4, 8 + data.length)));
+  return c;
+}
+/* Insert eXIf and XMP (iTXt) chunks into a PNG right after IHDR. */
+function pngWithMeta(bytes, meta, w, h) {
+  if (!meta) return bytes;
+  const chunks = [];
+  if (meta.exif) { const e = patchExif(meta.exif, w, h); if (e) chunks.push(pngChunk('eXIf', e.subarray(6))); }
+  if (meta.xmp) {
+    const head = asciiBytes('XML:com.adobe.xmp\0\0\0\0\0'), x = patchXmp(meta.xmp, w, h);
+    const d = new Uint8Array(head.length + x.length); d.set(head); d.set(x, head.length);
+    chunks.push(pngChunk('iTXt', d));
+  }
+  if (!chunks.length) return bytes;
+  const at = 8 + 25, total = chunks.reduce((n, c) => n + c.length, 0);
+  const out = new Uint8Array(bytes.length + total);
+  out.set(bytes.subarray(0, at)); let o = at;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
+  out.set(bytes.subarray(at), o);
   return out;
 }
 
@@ -562,10 +761,10 @@ function drawQr(ctx, text, x, y, w, opts = {}) {
 /* Images live outside the undo-able state, keyed by id. */
 const imageStore = new Map();   /* id → {dataURL, img, w, h, name} */
 
-async function addImageFromDataURL(dataURL, name, id = uid()) {
+async function addImageFromDataURL(dataURL, name, id = uid(), meta = null) {
   const img = new Image();
   await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = dataURL; });
-  imageStore.set(id, { dataURL, img, w: img.naturalWidth, h: img.naturalHeight, name: name || 'photo' });
+  imageStore.set(id, { dataURL, img, w: img.naturalWidth, h: img.naturalHeight, name: name || 'photo', meta: meta || null });
   return id;
 }
 
@@ -584,6 +783,8 @@ async function importPhotoFile(file) {
   /* EXIF must be read from the ORIGINAL file: downscaling re-encodes via
      canvas, which strips all metadata. */
   const exif = await extractExif(file);
+  let meta = null;
+  try { meta = readPhotoMeta(await file.arrayBuffer()); } catch (e) { /* unreadable: carry on without it */ }
   const raw = await readFileAsDataURL(file);
   const img = new Image();
   await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = raw; });
@@ -601,6 +802,7 @@ async function importPhotoFile(file) {
   }
   const id = await addImageFromDataURL(dataURL, file.name);
   if (exif) imageStore.get(id).exif = exif;   /* handed to the card in handleFiles */
+  if (meta) imageStore.get(id).meta = meta;   /* written back into exports */
   return id;
 }
 
@@ -834,6 +1036,54 @@ const BACK_PRESETS = [
     ],
   },
   {
+    id: 'photo-details', name: 'Photo Details', category: 'back', tag: 'Camera settings beside the address',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".05"/><line x1="4" y1="6" x2="16" y2="6" stroke-width="1.2"/><g stroke-width=".6" opacity=".7"><line x1="4" y1="10" x2="17" y2="10"/><line x1="4" y1="12.5" x2="14" y2="12.5"/><line x1="4" y1="15" x2="16" y2="15"/><line x1="4" y1="17.5" x2="12" y2="17.5"/></g><line x1="20" y1="4" x2="20" y2="24"/><rect x="30" y="4.5" width="6" height="5" stroke-dasharray="1.4 1"/><line x1="23" y1="17" x2="36" y2="17" stroke-width=".8"/><line x1="23" y1="20.5" x2="36" y2="20.5" stroke-width=".8"/>'),
+    elements: [
+      { type: 'text', bind: 'caption', x: 0.05, y: 0.06, w: 0.41, h: 0.08, size: 10.5, font: 'serif', style: 'italic' },
+      { type: 'text', bind: 'exiftable', x: 0.05, y: 0.18, w: 0.41, h: 0.3, size: 7.2, font: 'mono', lineHeight: 1.75, color: '#3a3a3a' },
+      { type: 'text', bind: 'story', x: 0.05, y: 0.52, w: 0.41, h: 0.32, size: 7.8, font: 'serif', lineHeight: 1.5 },
+      { type: 'text', bind: 'credit', x: 0.05, y: 0.88, w: 0.41, h: 0.05, size: 6.5, color: '#7a7a7a' },
+      { type: 'divider', x: 0.5, y: 0.07, w: 0.0035, h: 0.86 },
+      { type: 'stamp', x: 0.855, y: 0.05, w: 0.115, h: 0.22 },
+      { type: 'address', x: 0.55, y: 0.44, w: 0.4, h: 0.4 },
+    ],
+  },
+  {
+    id: 'studio-card', name: 'Studio Card', category: 'back', tag: 'Logo, contact details and QR code',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".05"/><rect x="4" y="4.5" width="8" height="5" stroke-width=".8"/><line x1="4" y1="13" x2="20" y2="13" stroke-width="1.5"/><g stroke-width=".6" opacity=".7"><line x1="4" y1="16.5" x2="20" y2="16.5"/><line x1="4" y1="19" x2="16" y2="19"/></g><rect x="27" y="5" width="9" height="9" stroke-dasharray="1.2 1"/><line x1="4" y1="23" x2="36" y2="23" stroke-width=".5" opacity=".6"/>'),
+    elements: [
+      { type: 'logo', x: 0.05, y: 0.07, w: 0.22, h: 0.16 },
+      { type: 'text', bind: 'project', x: 0.05, y: 0.3, w: 0.58, h: 0.08, size: 13, weight: 'bold', color: '#1a1a1a' },
+      { type: 'text', bind: 'story', x: 0.05, y: 0.4, w: 0.58, h: 0.24, size: 8, font: 'serif', lineHeight: 1.55, color: '#4a4a4a' },
+      { type: 'text', bind: 'contact', x: 0.05, y: 0.68, w: 0.58, h: 0.16, size: 8, lineHeight: 1.7, color: '#2a2a2a' },
+      { type: 'qr', x: 0.72, y: 0.08, w: 0.22, h: 0.22, qrDark: '#1a1a1a', qrLight: '#ffffff' },
+      { type: 'text', bind: 'website', x: 0.68, y: 0.32, w: 0.3, h: 0.05, size: 7, align: 'center', color: '#7a7a7a' },
+      { type: 'text', bind: 'copyright', x: 0.05, y: 0.89, w: 0.9, h: 0.05, size: 6.5, color: '#8a8a8a' },
+    ],
+  },
+  {
+    id: 'seasons-greetings', name: 'Season’s Greetings', category: 'back', tag: 'Red script greeting with room to write',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".05"/><path d="M5 8c2-3 4 2 6-1s3 2 5 0" stroke="#c23b22" stroke-width="1.3"/><path d="M5 11.5c2-2 3 1 5 0" stroke="#c23b22" stroke-width="1"/><g stroke-width=".6" opacity=".6"><line x1="4" y1="16" x2="18" y2="16"/><line x1="4" y1="19.5" x2="18" y2="19.5"/><line x1="4" y1="23" x2="18" y2="23"/></g><line x1="20" y1="4" x2="20" y2="24"/><rect x="30" y="4.5" width="6" height="5" stroke-dasharray="1.4 1"/>'),
+    elements: [
+      { type: 'text', text: 'Season’s greetings', x: 0.05, y: 0.05, w: 0.42, h: 0.26, size: 26, font: 'editorial', style: 'italic', color: '#b3261e', lineHeight: 1.05 },
+      { type: 'lines', x: 0.05, y: 0.36, w: 0.41, h: 0.48, lines: 5, color: '#c9c3b6' },
+      { type: 'text', bind: 'credit', x: 0.05, y: 0.89, w: 0.41, h: 0.05, size: 6.5, color: '#8a8a8a' },
+      { type: 'divider', x: 0.5, y: 0.07, w: 0.0035, h: 0.86 },
+      { type: 'stamp', x: 0.855, y: 0.05, w: 0.115, h: 0.22 },
+      { type: 'address', x: 0.55, y: 0.44, w: 0.4, h: 0.4 },
+    ],
+  },
+  {
+    id: 'long-letter', name: 'Long Letter', category: 'back', tag: 'Lines across the whole card',
+    thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".05"/><line x1="4" y1="6" x2="16" y2="6" stroke-width="1.2"/><g stroke-width=".6" opacity=".6"><line x1="4" y1="10.5" x2="36" y2="10.5"/><line x1="4" y1="13.5" x2="36" y2="13.5"/><line x1="4" y1="16.5" x2="36" y2="16.5"/><line x1="4" y1="19.5" x2="36" y2="19.5"/><line x1="4" y1="22.5" x2="36" y2="22.5"/></g><rect x="31" y="3.8" width="5" height="4.5" stroke-dasharray="1.2 1"/>'),
+    elements: [
+      { type: 'text', bind: 'caption', x: 0.05, y: 0.06, w: 0.6, h: 0.08, size: 11, font: 'editorial', style: 'italic' },
+      { type: 'stamp', x: 0.875, y: 0.05, w: 0.095, h: 0.18 },
+      { type: 'lines', x: 0.05, y: 0.26, w: 0.9, h: 0.62, lines: 8, color: '#c9c3b6' },
+      { type: 'text', bind: 'credit', x: 0.05, y: 0.91, w: 0.9, h: 0.05, size: 6, color: '#9a9a9a' },
+    ],
+  },
+  {
     id: 'blank-mail', name: 'Plain Mail', category: 'back', tag: 'Just the essentials, write by hand',
     thumbnailSvg: T('<rect x="2.5" y="2.5" width="35" height="23" rx="1.5" fill="currentColor" opacity=".05"/><line x1="20" y1="6" x2="20" y2="22" stroke-width=".7"/><rect x="30" y="4.5" width="6" height="5" stroke-dasharray="1.4 1"/><g stroke-width=".7"><line x1="23" y1="15" x2="36" y2="15"/><line x1="23" y1="18.5" x2="36" y2="18.5"/><line x1="23" y1="22" x2="36" y2="22"/></g>'),
     elements: [
@@ -888,7 +1138,7 @@ const state = {
   export: {
     format: 'jpg', sides: 'both', scope: 'all',
     pdfMode: 'cards', edge: 'long', bleed: true, marks: true,
-    pattern: '{name}-{side}', custom: '',
+    pattern: '{name}-{side}', custom: '', keepMeta: true,
   },
   ui: { view: 'front', side: 'front', guides: true },
 };
@@ -992,17 +1242,17 @@ function referencedImageIds() {
 function serializeProject() {
   const images = {};
   const used = referencedImageIds();
-  for (const [id, im] of imageStore) if (used.has(id)) images[id] = { dataURL: im.dataURL, name: im.name };
+  for (const [id, im] of imageStore) if (used.has(id)) images[id] = { dataURL: im.dataURL, name: im.name, meta: im.meta || null };
   return {
     app: 'postcard-press', version: 1, savedAt: new Date().toISOString(),
     state: JSON.parse(snapshot()), images,
   };
 }
 async function loadProjectData(data) {
-  if (!data || data.app !== 'postcard-press') throw new Error('Not a Postcard Press project file');
+  if (!data || data.app !== 'postcard-press') throw new Error('Not a Postcard Frame project file');
   imageStore.clear();
   for (const [id, im] of Object.entries(data.images || {})) {
-    try { await addImageFromDataURL(im.dataURL, im.name, id); } catch (e) { /* skip broken image */ }
+    try { await addImageFromDataURL(im.dataURL, im.name, id, im.meta); } catch (e) { /* skip broken image */ }
   }
   restore(JSON.stringify(data.state));
   (state.cards || []).forEach(normalizeCard);
@@ -1033,7 +1283,7 @@ async function restoreProjectFile(file) {
     toast('Project restored.');
   } catch (err) {
     console.error(err);
-    toast('That file is not a valid Postcard Press project.');
+    toast('That file is not a valid Postcard Frame project.');
   } finally {
     hideProgress();
   }
@@ -1048,7 +1298,7 @@ async function autosaveNow() {
   for (const id of used) {
     if (savedImageKeys.has(id) || !imageStore.has(id)) continue;
     const im = imageStore.get(id);
-    await idbSet('img:' + id, { dataURL: im.dataURL, name: im.name });
+    await idbSet('img:' + id, { dataURL: im.dataURL, name: im.name, meta: im.meta || null });
     savedImageKeys.add(id);
   }
   await idbSet('autosave', { app: 'postcard-press', version: 2, savedAt: new Date().toISOString(), state: JSON.parse(snapshot()), imageIds: [...used] });
@@ -1904,6 +2154,142 @@ const FRONT_RENDERERS = {
     let y = (H - blockH) / 2;
     if (title) y += frontText(ctx, R, 'title', title, W / 2, y, { size: ts, font: 'editorial', color: '#fff', align: 'center', wrap: true, maxW, lh: 1.0, maxLines: 2, shadow: true });
     if (cap) frontText(ctx, R, 'caption', cap, W / 2, y + cp * 1.1, { size: cp, font: 'sans', weight: 'bold', color: 'rgba(255,255,255,0.88)', align: 'center', ls: 0.22, shadow: true });
+    drawFrontCredit(ctx, card, R, W - b - safe, H - b - safe * 0.8 - pt(6.2, ppi), 'right', 'rgba(255,255,255,0.85)', true);
+  },
+
+  /* Photo in a round window on a solid card, title beside it */
+  'circle-window'(ctx, card, R) {
+    const { ppi, W, H, b, tw, th, safe } = R;
+    const f = card.front, m = card.meta;
+    const bg = f.accent || '#efe7d8';
+    const ink = inkFor(bg), soft = softInkFor(bg);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const land = tw >= th;
+    const d = land ? Math.min(H - 2 * (b + safe * 1.4), (W - 2 * b) * 0.5) : Math.min(W - 2 * (b + safe * 1.6), (H - 2 * b) * 0.58);
+    const cx = land ? b + safe * 1.4 + d / 2 : W / 2;
+    const cy = land ? H / 2 : b + safe * 1.6 + d / 2;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, Math.PI * 2); ctx.clip();
+    photoFill(ctx, card, R, cx - d / 2, cy - d / 2, d, d);
+    ctx.restore();
+    ctx.strokeStyle = soft; ctx.lineWidth = Math.max(1, ppi / 160);
+    ctx.beginPath(); ctx.arc(cx, cy, d / 2 + ppi * 0.05, 0, Math.PI * 2); ctx.stroke();
+    const title = f.show.title ? orHint(applyTokens(m.title.trim(), card), 'Photo Title') : '';
+    const sub = orHint([m.location.trim(), m.date.trim()].filter(Boolean).join('  ·  ').toUpperCase(), 'YOUR PLACE  ·  2026');
+    const tx0 = land ? cx + d / 2 + safe * 1.4 : W / 2;
+    const colW = land ? W - b - safe * 1.2 - tx0 : W - 2 * (b + safe * 1.6);
+    const align = land ? 'left' : 'center';
+    let ts = fitSize(ctx, title, (land ? th * 0.16 : th * 0.075) * ppi, colW, 'editorial');
+    const sp = pt(6.8, ppi);
+    const blockH = (title ? ts * 1.05 : 0) + (sub ? sp * 2.2 : 0);
+    let y = land ? (H - blockH) / 2 : cy + d / 2 + ((H - b - safe) - (cy + d / 2) - blockH) / 2;
+    if (title) y += frontText(ctx, R, 'title', title, tx0, y, { size: ts, font: 'editorial', color: ink, align, lh: 1.05 });
+    if (sub) frontText(ctx, R, 'location', sub, tx0, y + sp * 0.9, { size: sp, font: 'sans', weight: 'bold', color: soft, align, ls: 0.16 });
+    if (f.show.caption) {
+      const c = applyTokens(m.caption.trim(), card);
+      if (c) frontText(ctx, R, 'caption', c, tx0, y + sp * 3.2, { size: pt(7.5, ppi), font: 'serif', style: 'italic', color: soft, align, wrap: true, maxW: colW, maxLines: 2, lh: 1.35 });
+    }
+    drawFrontCredit(ctx, card, R, W - b - safe, H - b - safe * 0.8 - pt(6.2, ppi), 'right', soft);
+  },
+
+  /* Photo in an arched window, title underneath */
+  'arch-window'(ctx, card, R) {
+    const { ppi, W, H, b, tw, th, safe } = R;
+    const f = card.front, m = card.meta;
+    const bg = f.accent || '#2f4a3a';
+    const ink = inkFor(bg), soft = softInkFor(bg);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const textH = (th * (tw >= th ? 0.2 : 0.16)) * ppi;
+    const top = b + safe * 1.2;
+    const ah = H - b - safe - textH - top;
+    const aw = Math.min(W - 2 * (b + safe * 1.4), ah * (tw >= th ? 0.78 : 0.74));
+    const ax = (W - aw) / 2, r = aw / 2;
+    const arch = () => { ctx.beginPath(); ctx.moveTo(ax, top + ah); ctx.lineTo(ax, top + r); ctx.arc(ax + r, top + r, r, Math.PI, 0); ctx.lineTo(ax + aw, top + ah); ctx.closePath(); };
+    ctx.save(); arch(); ctx.clip();
+    photoFill(ctx, card, R, ax, top, aw, ah);
+    ctx.restore();
+    const title = f.show.title ? orHint(applyTokens(m.title.trim(), card), 'Photo Title') : '';
+    const sub = orHint([m.location.trim(), m.date.trim()].filter(Boolean).join('  ·  ').toUpperCase(), 'YOUR PLACE  ·  2026');
+    const maxW = W - 2 * (b + safe * 1.4);
+    const ts = fitSize(ctx, title, textH * 0.5, maxW, 'editorial', 'italic');
+    const sp = pt(6.5, ppi);
+    let y = top + ah + (textH - (title ? ts * 1.05 : 0) - (sub ? sp * 1.9 : 0)) / 2 + safe * 0.15;
+    if (title) y += frontText(ctx, R, 'title', title, W / 2, y, { size: ts, font: 'editorial', style: 'italic', color: ink, align: 'center', lh: 1.05 });
+    if (sub) frontText(ctx, R, 'location', sub, W / 2, y + sp * 0.5, { size: sp, font: 'sans', weight: 'bold', color: soft, align: 'center', ls: 0.18 });
+    drawFrontCredit(ctx, card, R, W - b - safe, H - b - safe * 0.8 - pt(6.2, ppi), 'right', soft);
+  },
+
+  /* Full photo with a tear-off stub carrying the title and date */
+  'ticket-stub'(ctx, card, R) {
+    const { ppi, W, H, b, tw, th, safe } = R;
+    const f = card.front, m = card.meta;
+    const accent = f.accent || '#c23b22';
+    const ink = inkFor(accent), soft = softInkFor(accent);
+    const land = tw >= th;
+    const stub = (land ? tw * 0.22 : th * 0.2) * ppi;
+    const sx = land ? W - b - stub : 0, sy = land ? 0 : H - b - stub;
+    if (land) photoFill(ctx, card, R, 0, 0, sx, H); else photoFill(ctx, card, R, 0, 0, W, sy);
+    ctx.fillStyle = accent;
+    if (land) ctx.fillRect(sx, 0, W - sx, H); else ctx.fillRect(0, sy, W, H - sy);
+    /* perforation: notches at the ends and a dotted tear line */
+    const nr = ppi * 0.09;
+    ctx.fillStyle = '#ffffff';
+    if (land) { [b, H - b].forEach(yy => { ctx.beginPath(); ctx.arc(sx, yy, nr, 0, Math.PI * 2); ctx.fill(); }); }
+    else { [b, W - b].forEach(xx => { ctx.beginPath(); ctx.arc(xx, sy, nr, 0, Math.PI * 2); ctx.fill(); }); }
+    ctx.save();
+    ctx.strokeStyle = soft; ctx.lineWidth = Math.max(1, ppi / 110); ctx.setLineDash([ppi * 0.035, ppi * 0.05]);
+    ctx.beginPath();
+    if (land) { ctx.moveTo(sx, b + nr * 1.6); ctx.lineTo(sx, H - b - nr * 1.6); } else { ctx.moveTo(b + nr * 1.6, sy); ctx.lineTo(W - b - nr * 1.6, sy); }
+    ctx.stroke(); ctx.restore();
+    const title = (f.show.title ? orHint(applyTokens(m.title.trim(), card), 'PHOTO TITLE') : '').toUpperCase();
+    const sub = orHint([m.location.trim(), m.date.trim()].filter(Boolean).join('  ·  ').toUpperCase(), 'YOUR PLACE  ·  2026');
+    if (land) {
+      /* type runs up the stub */
+      const len = H - 2 * (b + safe * 1.2);
+      const cxs = sx + (W - b - sx) / 2;
+      ctx.save();
+      ctx.translate(cxs, H / 2); ctx.rotate(-Math.PI / 2);
+      const ts = fitSize(ctx, title, stub * 0.42, len, 'display', 'normal', 'normal', 0.04);
+      const sp = pt(6.2, ppi);
+      if (title) { ctx.font = fontStr(ts, 'display'); ctx.letterSpacing = `${0.04 * ts}px`; ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, 0, sub ? -sp * 0.9 : 0); ctx.letterSpacing = '0px'; }
+      if (sub) { ctx.font = fontStr(sp, 'sans', 'normal', 'bold'); ctx.letterSpacing = `${0.16 * sp}px`; ctx.fillStyle = soft; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sub, 0, ts * 0.5 + sp * 0.4); ctx.letterSpacing = '0px'; }
+      ctx.restore();
+      if (R.hit) R.hit('title', sx, b, W - b - sx, H - 2 * b, { font: 'display', sizeIn: 0.2, align: 'center', color: ink, lh: 1 });
+    } else {
+      const x0 = b + safe * 1.2, colW = W - 2 * x0;
+      const ts = fitSize(ctx, title, stub * 0.36, colW, 'display', 'normal', 'normal', 0.04);
+      const sp = pt(6.2, ppi);
+      let y = sy + (H - b - sy - ts * 1.02 - sp * 1.8) / 2;
+      if (title) y += frontText(ctx, R, 'title', title, W / 2, y, { size: ts, font: 'display', color: ink, align: 'center', ls: 0.04, lh: 1.02 });
+      if (sub) frontText(ctx, R, 'location', sub, W / 2, y + sp * 0.6, { size: sp, font: 'sans', weight: 'bold', color: soft, align: 'center', ls: 0.16 });
+    }
+    drawFrontCredit(ctx, card, R, (land ? sx : W) - b - safe, (land ? H : sy) - b - safe * 0.8 - pt(6.2, ppi), 'right', 'rgba(255,255,255,0.88)', true);
+  },
+
+  /* Full-bleed photo cancelled with a white postmark */
+  postmarked(ctx, card, R) {
+    const { ppi, W, H, b, tw, th, safe } = R;
+    const f = card.front, m = card.meta;
+    photoFill(ctx, card, R, 0, 0, W, H);
+    const pw = Math.min(W * 0.5, tw * 0.46 * ppi), ph = Math.min(H * 0.3, pw * 0.42);
+    const r = { x: W - b - safe - pw, y: b + safe, w: pw, h: ph };
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = ppi * 0.03;
+    drawPostmark(ctx, card, { ink: '#ffffff', opacity: 0.92, waves: 4 }, r, ppi);
+    ctx.restore();
+    if (R.hit) R.hit('location', r.x, r.y, r.w, r.h, { font: 'sans', sizeIn: 0.08, align: 'left', color: '#fff', lh: 1 });
+    const x0 = b + safe;
+    let y = H - b - safe;
+    if (f.show.caption) {
+      const c = orHint(applyTokens(m.caption.trim(), card), 'A short caption');
+      const cp = pt(8, ppi);
+      if (c) { y -= cp * 1.3; frontText(ctx, R, 'caption', c, x0, y, { size: cp, font: 'serif', style: 'italic', color: '#fff', shadow: true, maxW: W * 0.6, wrap: true, maxLines: 1 }); }
+    }
+    if (f.show.title) {
+      const t = orHint(applyTokens(m.title.trim(), card), 'Photo Title');
+      const ts = fitSize(ctx, t, th * 0.11 * ppi, W * 0.62, 'editorial');
+      if (t) { y -= ts * 1.08; frontText(ctx, R, 'title', t, x0, y, { size: ts, font: 'editorial', color: '#fff', shadow: true, lh: 1.05 }); }
+    }
     drawFrontCredit(ctx, card, R, W - b - safe, H - b - safe * 0.8 - pt(6.2, ppi), 'right', 'rgba(255,255,255,0.85)', true);
   },
 };
@@ -3173,13 +3559,13 @@ function duplicateSelected() {
 function canvasToBlob(canvas, type, quality) {
   return new Promise(res => canvas.toBlob(res, type, quality));
 }
-async function canvasToBytes(canvas, format) {
+async function canvasToBytes(canvas, format, meta = null, dpi = DPI) {
   if (format === 'png') {
     const blob = await canvasToBlob(canvas, 'image/png');
-    return pngWithDpi(await blob.arrayBuffer());
+    return pngWithMeta(pngWithDpi(await blob.arrayBuffer(), dpi), meta, canvas.width, canvas.height);
   }
   const blob = await canvasToBlob(canvas, 'image/jpeg', 0.95);
-  return jpegWithDpi(await blob.arrayBuffer());
+  return jpegWithMeta(jpegWithDpi(await blob.arrayBuffer(), dpi), meta, canvas.width, canvas.height);
 }
 
 function fileName(card, index, side, ext) {
@@ -3236,7 +3622,7 @@ class PdfWriter {
     ));
     this.objects[pagesId] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
     const catalogId = this.addObject(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
-    const infoId = this.addObject(`<< /Producer (Postcard Press by Storitellah) /Creator (Postcard Press) >>`);
+    const infoId = this.addObject(`<< /Producer (Postcard Frame, storitellah.com) /Creator (Postcard Frame) >>`);
 
     const chunks = [];
     let offset = 0;
@@ -3268,9 +3654,9 @@ class PdfWriter {
   }
 }
 
-async function jpegBytesOf(canvas) {
+async function jpegBytesOf(canvas, meta = null) {
   const blob = await canvasToBlob(canvas, 'image/jpeg', 0.95);
-  return jpegWithDpi(await blob.arrayBuffer());
+  return jpegWithMeta(jpegWithDpi(await blob.arrayBuffer()), meta, canvas.width, canvas.height);
 }
 
 /* one card per page, at print size (+ bleed + optional marks) */
@@ -3284,7 +3670,7 @@ async function buildCardsPdf(cards, sides, opts) {
   for (const card of cards) {
     for (const side of sides) {
       const canvas = renderCardSide(card, side, DPI, { bleed: opts.bleed, export: true });
-      const bytes = await jpegBytesOf(canvas);
+      const bytes = await jpegBytesOf(canvas, cardPhotoMeta(card));
       const marks = [];
       if (opts.marks) {
         const t0 = (slug + bleed) * 72, g = MARK_GAP * 72, L = MARK_LEN * 72;
@@ -3362,7 +3748,7 @@ async function runExport() {
         await new Promise(r => setTimeout(r, 0));
         for (const side of sides) {
           const canvas = renderCardSide(cards[i], side, DPI, { bleed: ex.bleed, marks: ex.marks, export: true });
-          const bytes = await canvasToBytes(canvas, ex.format);
+          const bytes = await canvasToBytes(canvas, ex.format, cardPhotoMeta(cards[i]));
           files.push({ name: fileName(cards[i], state.cards.indexOf(cards[i]), side, ex.format), data: bytes });
         }
       }
@@ -3382,64 +3768,435 @@ async function runExport() {
   }
 }
 
-/* ═══════════════════ Printing ═══════════════════ */
-/* Print canvases at their true physical size (ppi = pixels per inch they were
-   rendered at). pageSize: CSS @page size for full sheets, or null for cards. */
-async function printCanvases(canvases, ppi = 200, pageSize = null) {
+/* ═══════════════════ Grouped panels ═══════════════════
+   Long panels are split at their section headings into tabs, so each part
+   fits the screen without scrolling. h3.grp starts a tab (label from
+   data-tab or its text); h3.grp-cont continues the tab as a subheading;
+   .grp-keep stays visible under every tab. */
+function initGroupTabs(container) {
+  const groups = [], keep = [];
+  let cur = null, firstHead = null;
+  for (const el of [...container.children]) {
+    if (el.matches('h3.grp') && !el.classList.contains('grp-cont')) {
+      cur = { label: el.dataset.tab || el.textContent.trim(), nodes: [el] };
+      groups.push(cur);
+      if (!firstHead) firstHead = el;
+      continue;
+    }
+    if (el.classList.contains('grp-keep')) { keep.push(el); continue; }
+    if (cur) cur.nodes.push(el);
+  }
+  if (groups.length < 2) return;
+  const bar = document.createElement('div');
+  bar.className = 'seg seg-sm grp-tabs';
+  bar.setAttribute('role', 'tablist');
+  const pages = groups.map((g, i) => {
+    const page = document.createElement('div');
+    page.className = 'grp-page';
+    page.setAttribute('role', 'tabpanel');
+    g.nodes[0].classList.add('grp-title');
+    g.nodes.forEach(n => page.appendChild(n));
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'seg-btn flex-1'; btn.textContent = g.label;
+    btn.setAttribute('role', 'tab');
+    btn.addEventListener('click', () => show(i));
+    bar.appendChild(btn);
+    return page;
+  });
+  const anchor = document.createElement('div');
+  container.insertBefore(anchor, keep[0] || null);
+  container.insertBefore(bar, anchor);
+  pages.forEach(pg => container.insertBefore(pg, anchor));
+  anchor.remove();
+  keep.forEach(k => container.appendChild(k));
+  function show(i) {
+    pages.forEach((pg, k) => { pg.hidden = k !== i; });
+    [...bar.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.classList.toggle('active', k === i); });
+  }
+  container._showGroup = show;
+  show(0);
+}
+/* Open the tab that holds `el` (used before focusing a field). */
+function revealField(el) {
+  const page = el && el.closest('.grp-page');
+  const box = page && page.parentElement;
+  if (box && box._showGroup) box._showGroup([...box.querySelectorAll(':scope > .grp-page')].indexOf(page));
+  return el;
+}
+
+/* ═══════════════════ Printing ═══════════════════
+   Pages go to the device's own print dialog, which lists every printer the
+   device knows: Wi-Fi (AirPrint, Mopria, IPP), USB, and Bluetooth printers
+   paired in system settings. Pocket printers that only work through their own
+   app get the files via the share sheet instead. Pages are drawn at the
+   printer's best resolution and placed at exact physical size with @page. */
+const PAPERS = {
+  card:      { label: 'Card size' },
+  '4x6':     { label: '4 × 6 in (10 × 15 cm)', w: 4, h: 6 },
+  '100x148': { label: 'Postcard, 100 × 148 mm', w: 100 * MM, h: 148 * MM },
+  a6:        { label: 'A6, 105 × 148 mm', w: 105 * MM, h: 148 * MM },
+  '5x7':     { label: '5 × 7 in (13 × 18 cm)', w: 5, h: 7 },
+  a5:        { label: 'A5, 148 × 210 mm', w: 148 * MM, h: 210 * MM },
+  a4:        { label: 'A4', w: 210 * MM, h: 297 * MM },
+  letter:    { label: 'Letter, 8.5 × 11 in', w: 8.5, h: 11 },
+};
+const SYS_STEPS = 'Mac: System Settings › Printers & Scanners › Add Printer. Windows: Settings › Bluetooth & devices › Printers & scanners › Add device. iPhone and iPad find AirPrint printers on the same Wi-Fi by themselves. Android: Settings › Connected devices › Printing, then turn on Default Print Service or Mopria.';
+const PRINTERS = [
+  { id: 'any', group: 'Any printer', name: 'Printer on this device (Wi-Fi, USB or Bluetooth)', paper: 'card', layout: 'card', borderless: true, ppi: 600, duplex: 'manual',
+    steps: ['Put the printer on the same Wi-Fi network as this device, or pair it over Bluetooth in system settings.', SYS_STEPS,
+      'Press Print, pick the printer, set the paper size to match the card and choose the best quality the printer offers.'] },
+  { id: 'selphy', group: 'Photo printers', name: 'Canon SELPHY CP1300 / CP1500', paper: '100x148', layout: 'card', borderless: true, ppi: 300, duplex: 'manual',
+    steps: ['On the SELPHY open Wi-Fi settings and join your network.', 'Load the postcard-size paper cassette and the matching ink cassette.',
+      'Mac, iPhone and iPad print to it over AirPrint. On Windows, install the SELPHY driver from canon.com first. On Android, use Share to printer app with Canon SELPHY Photo Layout.',
+      'In the print dialog choose paper size Postcard and turn on borderless.'] },
+  { id: 'epson', group: 'Photo printers', name: 'Epson photo inkjet (Expression, EcoTank, SureColor)', paper: '4x6', layout: 'card', borderless: true, ppi: 720, duplex: 'manual',
+    steps: ['On the printer open Wi-Fi Setup and join your network.', 'Load 4 × 6 in photo paper, printable side up.', SYS_STEPS,
+      'In the print dialog choose 4 × 6 in (borderless), paper type Photo Paper, quality Best.'] },
+  { id: 'canon', group: 'Photo printers', name: 'Canon PIXMA', paper: '4x6', layout: 'card', borderless: true, ppi: 600, duplex: 'manual',
+    steps: ['On the printer open LAN settings › Wi-Fi setup and join your network.', 'Load 4 × 6 in photo paper in the rear or cassette tray.', SYS_STEPS,
+      'In the print dialog choose 4 × 6 in borderless, media type Photo Paper, quality High.'] },
+  { id: 'hp', group: 'Photo printers', name: 'HP ENVY, OfficeJet, Smart Tank', paper: '4x6', layout: 'card', borderless: true, ppi: 600, duplex: 'manual',
+    steps: ['Join the printer to your Wi-Fi with HP Smart or the printer panel.', 'Load 4 × 6 in photo paper in the photo tray.', SYS_STEPS,
+      'In the print dialog choose 4 × 6 in borderless and quality Best.'] },
+  { id: 'brother', group: 'Photo printers', name: 'Brother inkjet (MFC, DCP)', paper: '4x6', layout: 'card', borderless: true, ppi: 600, duplex: 'manual',
+    steps: ['On the printer open Settings › Network › WLAN and join your network.', 'Load 4 × 6 in photo paper in the photo tray.', SYS_STEPS,
+      'In the print dialog choose 4 × 6 in borderless and quality Photo.'] },
+  { id: 'sheet-a4', group: 'Several cards per sheet', name: 'Any printer, A4 card stock', paper: 'a4', layout: 'sheet', borderless: false, ppi: 600, duplex: 'long', marks: true,
+    steps: ['Load A4 card stock that your printer accepts (check the tray limit, usually up to 250–300 gsm).', SYS_STEPS,
+      'Print the test page two-sided first and hold it to the light: the targets should line up.', 'In the print dialog turn on two-sided printing with the same flip edge as here, scale 100%.'] },
+  { id: 'sheet-letter', group: 'Several cards per sheet', name: 'Any printer, Letter card stock', paper: 'letter', layout: 'sheet', borderless: false, ppi: 600, duplex: 'long', marks: true,
+    steps: ['Load Letter card stock that your printer accepts (check the tray limit, usually up to 110 lb cover).', SYS_STEPS,
+      'Print the test page two-sided first and hold it to the light: the targets should line up.', 'In the print dialog turn on two-sided printing with the same flip edge as here, scale 100%.'] },
+  { id: 'bluetooth', group: 'Bluetooth pocket printers', name: 'Kodak, Canon Ivy, HP Sprocket, Polaroid Hi-Print', paper: 'card', layout: 'card', borderless: true, ppi: 300, duplex: 'manual', share: true,
+    steps: ['Pair the printer in its own app (Kodak Photo Printer, Canon Mini Print, HP Sprocket or Polaroid Hi-Print).', 'Press Share to printer app and pick that app. Each side is sent as a full-resolution JPEG with the photo metadata.',
+      'The app fits the card to its paper. Choose the fill or fit option in the app.'] },
+];
+const PRINT_KEY = 'postcard-press-printer';
+const printCfg = (() => {
+  const base = { printer: 'any', paper: 'card', layout: 'card', scope: 'current', sides: 'both', copies: 1, quality: 'best', duplex: 'manual', borderless: true, marks: false };
+  try { return { ...base, ...(JSON.parse(localStorage.getItem(PRINT_KEY)) || {}) }; } catch { return base; }
+})();
+const printRun = { pass: 0 };      /* 0 = ready; 1 = fronts printed, backs next (two-run mode) */
+function savePrintCfg() { try { localStorage.setItem(PRINT_KEY, JSON.stringify(printCfg)); } catch {} }
+function printerById(id) { return PRINTERS.find(p => p.id === id) || PRINTERS[0]; }
+
+/* Largest canvas this device handles comfortably: phones cap canvas area. */
+const LOW_MEM = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+function safePpi(want, wIn, hIn) {
+  const maxPx = LOW_MEM ? 16e6 : 60e6;
+  return Math.max(150, Math.min(want, Math.floor(Math.sqrt(maxPx / (wIn * hIn)))));
+}
+function printPpi() {
+  const pr = printerById(printCfg.printer);
+  return printCfg.quality === '300' ? 300 : pr.ppi;
+}
+/* Paper in inches, turned to match the card's orientation. */
+function paperSize(key) {
+  const { w: tw, h: th } = trimSize();
+  if (key === 'card' || !PAPERS[key] || !PAPERS[key].w) return { w: tw, h: th };
+  const P = PAPERS[key];
+  return tw >= th ? { w: Math.max(P.w, P.h), h: Math.min(P.w, P.h) } : { w: Math.min(P.w, P.h), h: Math.max(P.w, P.h) };
+}
+
+/* How one card sits on one sheet of paper. */
+function cardPlacement(paperKey) {
+  const { w: tw, h: th } = trimSize();
+  const P = paperSize(paperKey);
+  if (Math.abs(P.w - tw) <= 0.25 && Math.abs(P.h - th) <= 0.25) {
+    /* paper is the card size: trim fills the paper, bleed runs off the edge */
+    const s = Math.max(P.w / tw, P.h / th);
+    return { mode: 'fill', P, s };
+  }
+  if (tw <= P.w + 1e-6 && th <= P.h + 1e-6) return { mode: 'true', P, s: 1 };
+  return { mode: 'shrink', P, s: Math.min(P.w / tw, P.h / th) };
+}
+
+/* Build the print job: a list of page specs, rendered one at a time later
+   so a long job never holds every full-resolution canvas in memory. */
+function printJob(sidesOverride) {
+  const cfg = printCfg;
+  const cards = cfg.scope === 'current' ? [currentCard()].filter(Boolean) : state.cards.slice();
+  let sides = cfg.sides === 'both' ? ['front', 'back'] : [cfg.sides];
+  if (sidesOverride) sides = sidesOverride;
+  const copies = Math.max(1, Math.min(50, parseInt(cfg.copies, 10) || 1));
+  const pages = [];
+  if (cfg.layout === 'sheet') {
+    const key = cfg.paper === 'letter' ? 'letter' : 'a4';
+    const opts = { bleed: true, marks: cfg.marks, edge: cfg.duplex === 'short' ? 'short' : 'long', export: true };
+    const L = sheetLayout(key, opts);
+    const ppi = safePpi(printPpi(), L.W, L.H);
+    for (let c = 0; c < copies; c++)
+      for (let start = 0; start < cards.length; start += L.per)
+        for (const side of sides) pages.push({ kind: 'sheet', cards: cards.slice(start, start + L.per), key, side, opts, ppi, P: { w: L.W, h: L.H } });
+    return { pages, cards, P: pages[0] ? pages[0].P : { w: L.W, h: L.H }, ppi, per: L.per };
+  }
+  const pl = cardPlacement(cfg.paper);
+  const { w: tw, h: th } = trimSize();
+  const ppi = safePpi(printPpi(), tw + 0.5, th + 0.5);
+  const twoRun = sides.length === 2 && cfg.duplex === 'manual' && !sidesOverride;
+  const order = twoRun ? [[ 'front' ], [ 'back' ]] : [sides];
+  for (const group of order)
+    for (let c = 0; c < copies; c++)
+      for (const card of cards) for (const side of group) pages.push({ kind: 'card', card, side, pl, ppi, P: pl.P, run: group[0] });
+  return { pages, cards, P: pl.P, ppi, pl, twoRun };
+}
+
+/* Draw one page spec → { canvas, wIn, hIn, xIn, yIn } placed on the paper. */
+function renderPrintPage(pg) {
+  if (pg.kind === 'sheet') {
+    const canvas = renderSheet(pg.cards, pg.key, pg.side, pg.ppi, pg.opts);
+    return { canvas, wIn: canvas.width / pg.ppi, hIn: canvas.height / pg.ppi, xIn: 0, yIn: 0 };
+  }
+  const { w: tw, h: th } = trimSize();
+  const { pl, ppi } = pg;
+  const P = pl.P;
+  if (pl.mode === 'fill') {
+    const borderless = printCfg.borderless;
+    const canvas = renderCardSide(pg.card, pg.side, ppi, { bleed: borderless, export: true });
+    const b = borderless ? BLEED_IN : 0;
+    const wIn = (tw + 2 * b) * pl.s, hIn = (th + 2 * b) * pl.s;
+    return { canvas, wIn, hIn, xIn: (P.w - wIn) / 2, yIn: (P.h - hIn) / 2 };
+  }
+  const room = Math.min(P.w - tw, P.h - th);
+  const marks = pl.mode === 'true' && printCfg.marks && room >= 0.9;
+  const canvas = renderCardSide(pg.card, pg.side, ppi, { bleed: marks, marks, export: true });
+  const wIn = canvas.width / ppi * pl.s, hIn = canvas.height / ppi * pl.s;
+  return { canvas, wIn, hIn, xIn: (P.w - wIn) / 2, yIn: (P.h - hIn) / 2 };
+}
+
+/* Put finished pages in a print-only layer and open the print dialog.
+   items: [{ url, wIn, hIn, xIn, yIn }]; P: paper in inches, or null to let
+   the browser choose the paper and centre each image at true size. */
+async function printPages(items, P) {
   document.querySelectorAll('.print-root, #printPageStyle').forEach(n => n.remove());
   const root = document.createElement('div');
   root.className = 'print-root';
-  for (const c of canvases) {
+  for (const it of items) {
     const page = document.createElement('div');
-    page.className = 'print-page';
+    page.className = 'print-page' + (P ? ' print-page-fixed' : '');
+    if (P) { page.style.width = P.w + 'in'; page.style.height = (P.h - 0.02) + 'in'; }
     const img = document.createElement('img');
-    img.src = c.toDataURL('image/jpeg', 0.94);
-    img.style.width = (c.width / ppi) + 'in';
-    img.style.height = (c.height / ppi) + 'in';
-    await new Promise(r => { img.onload = r; img.onerror = r; });
+    img.alt = '';
+    img.style.width = it.wIn + 'in';
+    img.style.height = it.hIn + 'in';
+    if (P) { img.style.left = it.xIn + 'in'; img.style.top = it.yIn + 'in'; }
+    img.src = it.url;
     page.appendChild(img);
     root.appendChild(page);
   }
   const st = document.createElement('style');
   st.id = 'printPageStyle';
-  const orient = canvases[0] && canvases[0].width > canvases[0].height ? 'landscape' : 'portrait';
-  st.textContent = pageSize ? `@page { size: ${pageSize} ${orient}; margin: 0; }` : '@page { margin: 0.25in; }';
+  st.textContent = P ? `@page { size: ${+P.w.toFixed(3)}in ${+P.h.toFixed(3)}in; margin: 0; }` : '@page { margin: 0.25in; }';
   document.head.appendChild(st);
   document.body.appendChild(root);
-  const cleanup = () => { root.remove(); st.remove(); window.removeEventListener('afterprint', cleanup); };
+  await Promise.all([...root.querySelectorAll('img')].map(im => (im.decode ? im.decode().catch(() => {}) : null)));
+  const cleanup = () => {
+    root.remove(); st.remove();
+    items.forEach(it => { if (it.url.startsWith('blob:')) URL.revokeObjectURL(it.url); });
+    window.removeEventListener('afterprint', cleanup);
+  };
   window.addEventListener('afterprint', cleanup);
   window.print();
 }
 
-async function runPrint() {
-  const ex = state.export;
-  const cards = ex.scope === 'current' ? [currentCard()].filter(Boolean) : state.cards.slice();
-  if (!cards.length) { toast('Nothing to print yet.'); return; }
-  const sides = ex.sides === 'both' ? ['front', 'back'] : [ex.sides];
-  await showProgress('Preparing print pages…');
+/* Older entry point: canvases rendered at `ppi`, printed at true size. */
+async function printCanvases(canvases, ppi = 300, pageSize = null) {
+  const items = canvases.map(c => ({ url: c.toDataURL('image/jpeg', 0.95), wIn: c.width / ppi, hIn: c.height / ppi, xIn: 0, yIn: 0 }));
+  let P = null;
+  if (pageSize && canvases[0]) P = { w: canvases[0].width / ppi, h: canvases[0].height / ppi };
+  return printPages(items, P);
+}
+
+/* Render a job page by page into compact JPEG blobs, then print. */
+async function runPrint(sidesOverride) {
+  const job = printJob(sidesOverride);
+  if (!job.cards.length) { toast('Nothing to print yet — add a postcard first.'); return; }
+  let pages = job.pages;
+  if (job.twoRun) pages = pages.filter(p => p.run === (printRun.pass === 1 ? 'back' : 'front'));
+  await showProgress(`Rendering at ${job.ppi} ppi…`);
   await ensureFonts();
+  const items = [];
   try {
-    const canvases = [];
-    if (ex.pdfMode === 'sheet-a4' || ex.pdfMode === 'sheet-letter') {
-      const key = ex.pdfMode === 'sheet-letter' ? 'letter' : 'a4';
-      const L = sheetLayout(key, { bleed: ex.bleed, marks: ex.marks });
-      for (let start = 0; start < cards.length; start += L.per) {
-        for (const side of sides) {
-          canvases.push(renderSheet(cards.slice(start, start + L.per), key, side, 200, { bleed: ex.bleed, marks: ex.marks, edge: ex.edge, export: true }));
-        }
-      }
-    } else {
-      for (const card of cards) for (const side of sides) {
-        canvases.push(renderCardSide(card, side, 200, { bleed: ex.bleed, marks: ex.marks, export: true }));
-      }
+    for (let i = 0; i < pages.length; i++) {
+      $('#progressText').textContent = `Rendering page ${i + 1} of ${pages.length} at ${job.ppi} ppi…`;
+      await new Promise(r => setTimeout(r, 0));
+      const r = renderPrintPage(pages[i]);
+      const blob = await canvasToBlob(r.canvas, 'image/jpeg', 0.96);
+      r.canvas.width = r.canvas.height = 0;            /* free the pixels now */
+      items.push({ url: URL.createObjectURL(blob), wIn: r.wIn, hIn: r.hIn, xIn: r.xIn, yIn: r.yIn });
     }
-    hideProgress();
-    const sheetMode = ex.pdfMode === 'sheet-a4' || ex.pdfMode === 'sheet-letter';
-    await printCanvases(canvases, 200, sheetMode ? (ex.pdfMode === 'sheet-letter' ? 'letter' : 'A4') : null);
   } catch (err) {
+    console.error(err);
     hideProgress();
+    items.forEach(it => URL.revokeObjectURL(it.url));
     toast('Print failed: ' + err.message);
+    return;
   }
+  hideProgress();
+  if (job.twoRun) {
+    const next = printRun.pass === 1 ? 0 : 1;
+    const done = () => { printRun.pass = next; syncPrintDialog(); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+  }
+  await printPages(items, job.P);
+}
+
+/* Share each side as a full-resolution JPEG (with the photo's metadata) to a
+   printer app — the route for pocket printers that have no system driver. */
+const shareState = { files: null };
+async function prepareShareFiles() {
+  const cfg = printCfg;
+  const cards = cfg.scope === 'current' ? [currentCard()].filter(Boolean) : state.cards.slice();
+  const sides = cfg.sides === 'both' ? ['front', 'back'] : [cfg.sides];
+  const { w: tw, h: th } = trimSize();
+  const ppi = safePpi(printPpi(), tw, th);
+  await showProgress('Preparing files…');
+  await ensureFonts();
+  const files = [];
+  try {
+    for (const card of cards) for (const side of sides) {
+      const c = renderCardSide(card, side, ppi, { export: true });
+      const bytes = await canvasToBytes(c, 'jpg', cardPhotoMeta(card), ppi);
+      c.width = c.height = 0;
+      files.push(new File([bytes], fileName(card, state.cards.indexOf(card), side, 'jpg'), { type: 'image/jpeg' }));
+    }
+  } finally { hideProgress(); }
+  return files;
+}
+async function sharePrint() {
+  const btn = $('#prShare');
+  try {
+    if (!shareState.files) shareState.files = await prepareShareFiles();
+    const files = shareState.files;
+    if (!files.length) { toast('Nothing to share yet.'); return; }
+    if (navigator.canShare && !navigator.canShare({ files })) throw new Error('This device cannot share these files.');
+    await navigator.share({ files, title: 'Postcards' });
+    shareState.files = null; btn.textContent = 'Share to printer app';
+  } catch (err) {
+    if (err && err.name === 'NotAllowedError' && shareState.files) {
+      /* the files took a moment to make; the browser wants a fresh tap */
+      btn.textContent = `Share ${shareState.files.length} file${shareState.files.length > 1 ? 's' : ''} now`;
+      return;
+    }
+    if (err && err.name === 'AbortError') return;
+    shareState.files = null; btn.textContent = 'Share to printer app';
+    toast(err && err.message ? err.message : 'Sharing is not available here.');
+  }
+}
+
+/* Test page: the duplex target sheet for sheet printing, or a card-size page
+   marked with which way is up, to learn how the printer takes paper back in. */
+function printTestPage() {
+  if (printCfg.layout === 'sheet') {
+    const key = printCfg.paper === 'letter' ? 'letter' : 'a4';
+    printCanvases(alignmentTestCanvases(key, printCfg.duplex === 'short' ? 'short' : 'long', 300), 300, 'sheet');
+    return;
+  }
+  const P = paperSize(printCfg.paper), ppi = 150;
+  const out = [];
+  for (const side of [1, 2]) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(P.w * ppi); c.height = Math.round(P.h * ppi);
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.strokeStyle = '#1a1a1a'; x.fillStyle = '#1a1a1a'; x.lineWidth = 3;
+    x.strokeRect(0.12 * ppi, 0.12 * ppi, c.width - 0.24 * ppi, c.height - 0.24 * ppi);
+    const cx = c.width / 2, ay = c.height * 0.2, s = Math.min(c.width, c.height) * 0.12;
+    x.beginPath(); x.moveTo(cx, ay); x.lineTo(cx - s, ay + s); x.lineTo(cx + s, ay + s); x.closePath(); x.fill();
+    x.fillRect(cx - s * 0.3, ay + s, s * 0.6, s * 1.1);
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `700 ${0.32 * ppi}px ${FONTS.sans}`;
+    x.fillText(side === 1 ? 'SIDE 1 · TOP' : 'SIDE 2 · TOP', cx, c.height * 0.64);
+    x.font = `${0.14 * ppi}px ${FONTS.sans}`;
+    x.fillText(side === 1 ? 'Print this, put the sheet back in the tray, then print side 2.' : 'If this reads upside down from side 1, turn the cards round before printing backs.', cx, c.height * 0.78);
+    out.push(c);
+  }
+  printPages(out.map(c => ({ url: c.toDataURL('image/png'), wIn: P.w, hIn: P.h, xIn: 0, yIn: 0 })), P);
+}
+
+function syncPrintDialog() {
+  const cfg = printCfg, pr = printerById(cfg.printer);
+  const sel = $('#prPrinter');
+  if (!sel.options.length) {
+    const groups = {};
+    for (const p of PRINTERS) {
+      let g = groups[p.group];
+      if (!g) { g = groups[p.group] = document.createElement('optgroup'); g.label = p.group; sel.appendChild(g); }
+      g.appendChild(new Option(p.name, p.id));
+    }
+  }
+  sel.value = pr.id;
+  $('#prSteps').replaceChildren(...pr.steps.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  const paperSel = $('#prPaper');
+  const keys = cfg.layout === 'sheet' ? ['a4', 'letter'] : Object.keys(PAPERS);
+  if (paperSel.dataset.keys !== keys.join()) {
+    paperSel.replaceChildren(...keys.map(k => new Option(PAPERS[k].label, k)));
+    paperSel.dataset.keys = keys.join();
+  }
+  if (!keys.includes(cfg.paper)) cfg.paper = keys[0];
+  paperSel.value = cfg.paper;
+  $('#prLayout').value = cfg.layout;
+  $('#prScope').value = cfg.scope;
+  $('#prSides').value = cfg.sides;
+  $('#prCopies').value = cfg.copies;
+  $('#prQuality').value = cfg.quality;
+  $('#prQuality').options[0].textContent = `Highest (${pr.ppi} ppi)`;
+  const dx = $('#prDuplex');
+  dx.options[0].hidden = cfg.layout === 'sheet';
+  if (cfg.layout === 'sheet' && cfg.duplex === 'manual') cfg.duplex = 'long';
+  dx.value = cfg.duplex;
+  $('#prDuplexRow').style.display = cfg.sides === 'both' ? '' : 'none';
+  $('#prBorderless').checked = cfg.borderless;
+  $('#prBorderless').closest('label').hidden = cfg.layout === 'sheet';
+  $('#prMarks').checked = cfg.marks;
+  const canShareFiles = !!(navigator.canShare && window.File && (() => { try { return navigator.canShare({ files: [new File([new Uint8Array(1)], 't.jpg', { type: 'image/jpeg' })] }); } catch { return false; } })());
+  $('#prShare').hidden = !canShareFiles || cfg.layout === 'sheet';
+  $('#prShare').classList.toggle('btn-primary', !!pr.share);
+  $('#prShare').classList.toggle('btn-ghost', !pr.share);
+  $('#prGo').classList.toggle('btn-primary', !pr.share);
+  $('#prGo').classList.toggle('btn-ghost', !!pr.share);
+  /* summary */
+  const job = printJob();
+  const n = job.cards.length;
+  let pages = job.pages.length;
+  const P = job.P;
+  const dims = `${fmtIn(Math.min(P.w, P.h))} × ${fmtIn(Math.max(P.w, P.h))}`;
+  let line = n ? `${n} card${n > 1 ? 's' : ''} · ${pages} page${pages > 1 ? 's' : ''} on ${dims} paper · ${job.ppi} ppi` : 'Add a photo first.';
+  if (job.pl && job.pl.mode === 'shrink') line += ` · scaled to ${Math.round(job.pl.s * 100)}% to fit`;
+  if (job.pl && job.pl.mode === 'true' && n) line += ' · printed at true size';
+  if (job.twoRun && n) {
+    line += printRun.pass === 1 ? '. Fronts are done. Put the printed cards back in the tray, blank side to print, then print the backs.'
+                               : '. Fronts print first, then the button changes to print the backs.';
+  }
+  if (job.per && n) line += ` · ${job.per} per sheet`;
+  $('#prSummary').textContent = line;
+  $('#prGo').textContent = job.twoRun ? (printRun.pass === 1 ? 'Print the backs' : 'Print the fronts') : 'Print';
+  shareState.files = null; $('#prShare').textContent = 'Share to printer app';
+}
+function openPrintDialog() {
+  if (!state.cards.length) { toast('Add a photo first, then print.'); return; }
+  const ex = $('#dlgExport'); if (ex.open) ex.close();
+  printRun.pass = 0;
+  syncPrintDialog();
+  $('#dlgPrint').showModal();
+}
+function bindPrintDialog() {
+  const set = (id, key, fn) => $(id).addEventListener('change', (e) => {
+    printCfg[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    if (fn) fn(e.target.value);
+    printRun.pass = 0; savePrintCfg(); syncPrintDialog();
+  });
+  set('#prPrinter', 'printer', (id) => {
+    const pr = printerById(id);
+    Object.assign(printCfg, { paper: pr.paper, layout: pr.layout, borderless: pr.borderless, duplex: pr.duplex, marks: !!pr.marks, quality: 'best' });
+  });
+  set('#prPaper', 'paper'); set('#prLayout', 'layout'); set('#prScope', 'scope'); set('#prSides', 'sides');
+  set('#prQuality', 'quality'); set('#prDuplex', 'duplex'); set('#prBorderless', 'borderless'); set('#prMarks', 'marks');
+  $('#prCopies').addEventListener('change', (e) => { printCfg.copies = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1)); savePrintCfg(); syncPrintDialog(); });
+  $('#prGo').addEventListener('click', () => runPrint());
+  $('#prShare').addEventListener('click', sharePrint);
+  $('#prTest').addEventListener('click', printTestPage);
+  $('#btnPrintOpen').addEventListener('click', openPrintDialog);
 }
 
 /* ═══════════════════ Duplex preview ═══════════════════ */
@@ -3486,10 +4243,9 @@ function renderDuplexPreview() {
   }
 }
 
-function alignmentTestCanvases(sheetKey, edge) {
+function alignmentTestCanvases(sheetKey, edge, ppi = 200) {
   /* Test print: one sheet with numbered corner targets on both sides so
      users can verify their printer's duplex alignment before wasting stock. */
-  const ppi = 200;
   const sheet = SHEETS[sheetKey];
   const out = [];
   for (const side of [1, 2]) {
@@ -3646,6 +4402,8 @@ function applyFrontPreset(front, presetId) {
   front.show = Object.assign({ title: false, caption: false, website: false, project: false, copyright: false, logo: false }, d.show);
   front.accent = d.accent || null;
   front.cancel = d.cancel !== undefined ? d.cancel : front.cancel;
+  if (d.cropAspect) { front.cropAspect = d.cropAspect; front.presetCrop = true; }
+  else if (front.presetCrop) { front.cropAspect = null; front.presetCrop = false; }
   if (d.tagline && (front.tagline == null)) front.tagline = d.tagline;
 }
 
@@ -3761,13 +4519,14 @@ function renderTemplates(force = false) {
     for (const p of presets) {
       const b = document.createElement('button');
       b.className = 'tpl'; b.dataset.id = p.id; b.setAttribute('role', 'listitem');
-      b.setAttribute('aria-label', `${p.name} layout`);
+      b.setAttribute('aria-label', `${p.name} layout`); b.title = `${p.name}: ${p.tag || ''}`;
       b.innerHTML = `<span class="tpl-thumb"><span class="tpl-svg">${p.thumbnailSvg}</span></span><span class="tpl-name">${p.name}<span class="tpl-tag">${p.tag || ''}</span></span>`;
       b.addEventListener('click', () => applyTemplate(side, p.id));
       grid.appendChild(b);
     }
   }
   markActiveTemplate();
+  fitTemplateGrid();
   if (!card) { $('#tplNote').textContent = 'Add a photo and every layout is previewed with it.'; return; }
   $('#tplNote').textContent = side === 'front' ? 'Previewed with your photo. Click one to use it.' : 'Previewed with your words. Click one to use it.';
   /* draw live thumbnails a few at a time so typing stays smooth */
@@ -3800,6 +4559,49 @@ function renderTemplates(force = false) {
   const schedule = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 300 }) : setTimeout(() => fn(null), 16));
   schedule(step);
 }
+/* Choose the column count so every layout fits the panel without scrolling.
+   Names drop first, then descriptions, as tiles get smaller. */
+function fitTemplateGrid() {
+  const grid = $('#tplGrid');
+  const panel = grid && grid.closest('.dpanel');
+  if (!grid || !panel) return 0;
+  const n = grid.children.length;
+  if (!n || isNarrow() || !panel.classList.contains('active')) {
+    grid.style.gridTemplateColumns = ''; grid.classList.remove('tpl-no-tag', 'tpl-no-name'); grid.dataset.cols = '';
+    return 0;
+  }
+  const W = grid.clientWidth;
+  const avail = panel.getBoundingClientRect().bottom - grid.getBoundingClientRect().top - 14;
+  let pick = null;
+  for (let cols = 2; cols <= 6; cols++) {
+    const gx = cols > 2 ? 8 : 10, gy = cols > 2 ? 8 : 12;
+    const tileW = (W - (cols - 1) * gx) / cols;
+    const label = tileW >= 112 ? 36 : tileW >= 76 ? 20 : 0;
+    const rows = Math.ceil(n / cols);
+    const total = rows * (tileW / 1.42 + label) + (rows - 1) * gy;
+    pick = { cols, label, gx, gy };
+    if (total <= avail) break;
+  }
+  const apply = (pk) => {
+    grid.style.gridTemplateColumns = `repeat(${pk.cols}, minmax(0, 1fr))`;
+    grid.style.gap = `${pk.gy}px ${pk.gx}px`;
+    grid.classList.toggle('tpl-no-tag', pk.label < 36);
+    grid.classList.toggle('tpl-no-name', pk.label === 0);
+  };
+  apply(pick);
+  /* the estimate can be off by a line of text: check and step up if needed */
+  while (panel.scrollHeight > panel.clientHeight + 1 && pick.cols < 6) {
+    const cols = pick.cols + 1, tileW = (W - (cols - 1) * 8) / cols;
+    pick = { cols, gx: 8, gy: 8, label: tileW >= 112 ? 36 : tileW >= 76 ? 20 : 0 };
+    apply(pick);
+  }
+  const changed = grid.dataset.cols !== String(pick.cols);
+  grid.dataset.cols = String(pick.cols);
+  return changed ? pick.cols : 0;
+}
+const refitTemplates = debounce(() => { if (isPanelVisible('templates') && fitTemplateGrid()) renderTemplates(true); }, 200);
+window.addEventListener('resize', refitTemplates);
+
 const refreshTemplatesSoon = debounce(() => {
   if (isPanelVisible('templates')) renderTemplates();
 }, 450);
@@ -3819,6 +4621,7 @@ function applyTemplate(side, id) {
     if (id === 'split-diptych' && !card.imageId2) toast('This layout takes two photos — add the second one under Photo.');
     setSide('front');
     syncFrontInputs();
+    if (id === 'split-diptych') revealField($('#btnDiptychUpload'));
   } else {
     applyBackPreset(card, id);
     selectedEl = null;
@@ -4167,6 +4970,7 @@ function syncExportInputs() {
   $('#expEdge').value = ex.edge;
   $('#expBleed').checked = ex.bleed;
   $('#expMarks').checked = ex.marks;
+  $('#expMeta').checked = ex.keepMeta !== false;
   $('#namePattern').value = ex.pattern;
   $('#customPatternRow').hidden = ex.pattern !== 'custom';
   $('#customPattern').value = ex.custom;
@@ -4631,7 +5435,7 @@ function addToBack(kind) {
       selectedEl = qrElement(card);
       commit(); syncBackInputs(); syncElEditor(); setSide('back');
       openInspPage('back');
-      if (!card.back.qrText) { toast('Type the web address for the QR code under Back → QR code.'); if (!isNarrow()) $('#bQrText').focus(); }
+      if (!card.back.qrText) { toast('Type the web address for the QR code under Back → QR code.'); if (!isNarrow()) revealField($('#bQrText')).focus(); }
       return;
     }
   }
@@ -4672,13 +5476,13 @@ function bindExportInputs() {
   });
   ex('#expSides', 'sides'); ex('#expScope', 'scope');
   ex('#pdfMode', 'pdfMode', () => { if (state.ui.view === 'sheet') requestRender(); });
-  ex('#expEdge', 'edge'); ex('#expBleed', 'bleed'); ex('#expMarks', 'marks');
+  ex('#expEdge', 'edge'); ex('#expBleed', 'bleed'); ex('#expMarks', 'marks'); ex('#expMeta', 'keepMeta');
   ex('#namePattern', 'pattern');
   $('#customPattern').addEventListener('input', debounce((e) => { state.export.custom = e.target.value; commit(); }, 400));
   $('#projectFileName').addEventListener('input', debounce((e) => { state.projectName = e.target.value || 'project'; commit(); }, 400));
 
   $('#btnExport').addEventListener('click', async () => { await runExport(); });
-  $('#btnPrint').addEventListener('click', runPrint);
+  $('#btnPrint').addEventListener('click', openPrintDialog);
   $('#btnDuplexPreview').addEventListener('click', () => {
     renderDuplexPreview();
     $('#dlgDuplex').showModal();
@@ -4943,19 +5747,13 @@ function bindChrome() {
   $('#dupA4').addEventListener('click', () => { duplex.sheet = 'a4'; dupSync(); });
   $('#dupLetter').addEventListener('click', () => { duplex.sheet = 'letter'; dupSync(); });
   $('#dupGuides').addEventListener('change', (e) => { duplex.guides = e.target.checked; renderDuplexPreview(); });
-  $('#btnTestPrint').addEventListener('click', () => printCanvases(alignmentTestCanvases(duplex.sheet, duplex.edge), 200, duplex.sheet === 'letter' ? 'letter' : 'A4'));
+  $('#btnTestPrint').addEventListener('click', () => printCanvases(alignmentTestCanvases(duplex.sheet, duplex.edge, 300), 300, 'sheet'));
   $('#btnDuplexPrint').addEventListener('click', async () => {
-    await ensureFonts();
-    const opts = { bleed: state.bleedOn, marks: state.marksOn, edge: duplex.edge, export: true };
-    const L = sheetLayout(duplex.sheet, opts);
-    const canvases = [];
-    for (let start = 0; start < state.cards.length; start += L.per) {
-      const batch = state.cards.slice(start, start + L.per);
-      canvases.push(renderSheet(batch, duplex.sheet, 'front', 200, opts));
-      canvases.push(renderSheet(batch, duplex.sheet, 'back', 200, opts));
-    }
+    /* same sheets, sent through the print engine at full resolution */
+    Object.assign(printCfg, { layout: 'sheet', paper: duplex.sheet, duplex: duplex.edge, sides: 'both', scope: 'all', marks: state.marksOn });
+    savePrintCfg();
     $('#dlgDuplex').close();
-    await printCanvases(canvases, 200, duplex.sheet === 'letter' ? 'letter' : 'A4');
+    await runPrint();
   });
 
   /* keyboard shortcuts */
@@ -4970,7 +5768,7 @@ function bindChrome() {
     }
     if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); return; }
     if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); $('#btnSaveProject').click(); return; }
-    if (mod && e.key.toLowerCase() === 'p') { e.preventDefault(); runPrint(); return; }
+    if (mod && e.key.toLowerCase() === 'p') { e.preventDefault(); openPrintDialog(); return; }
     if (mod && e.key.toLowerCase() === 'e') { e.preventDefault(); openExport(); return; }
     if (typing || document.querySelector('dialog[open]')) return;
     if (mod && e.key.toLowerCase() === 'd' && selectedEl) { e.preventDefault(); duplicateSelected(); return; }
@@ -5038,7 +5836,9 @@ async function init() {
   bindCardInputs();
   bindFrontInputs();
   bindBackInputs();
+  $$('[data-groups]').forEach(initGroupTabs);
   bindExportInputs();
+  bindPrintDialog();
   bindInlineEditor();
 
   try {
@@ -5086,4 +5886,7 @@ window.PostcardPress = {
   get selectedEl() { return selectedEl; }, set selectedEl(v) { selectedEl = v; },
   get frontSel() { return frontSel; },
   printCanvasesForTest: (c) => printCanvases([c], 200, null),
+  printCfg, printJob, renderPrintPage, printPages, runPrint, openPrintDialog, PRINTERS, PAPERS,
+  readPhotoMeta, patchExif, jpegWithMeta, pngWithMeta, cardPhotoMeta, importPhotoFile, FRONT_PRESETS, BACK_PRESETS,
 };
+window.PostcardFrame = window.PostcardPress;

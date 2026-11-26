@@ -1,6 +1,6 @@
-# Deploying Postcard Press
+# Deploying Postcard Frame
 
-Postcard Press is a **plain static site** — no build step, no server code, no environment variables. Any static host works.
+Postcard Frame is a **plain static site** — no build step, no server code, no environment variables. Any static host works.
 
 ## Files that must be deployed
 

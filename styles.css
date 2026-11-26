@@ -1,4 +1,4 @@
-/* Postcard Press — styles.css
+/* Postcard Frame — styles.css
    Paper, ink and one postal red. No blur effects (they cost a lot on phones). */
 
 @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif.woff2) format("woff2"); font-display: swap; }
@@ -181,8 +181,8 @@ svg { width: 18px; height: 18px; flex: none; }
 .dpanel-head h2, .dlg h2 { margin: 0; font: 26px/1.1 var(--font-serif); font-weight: 400; letter-spacing: -.01em; }
 .dpanel-note { margin: 0 0 12px; color: var(--ink-3); font-size: 12px; }
 .grp {
-  margin: 22px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
-  font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+  margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--ink-2);
 }
 .grp.first { margin-top: 2px; padding-top: 0; border-top: 0; }
 .dpanel .grp:first-of-type { margin-top: 10px; }
@@ -532,6 +532,10 @@ details.more[open] > summary { margin-bottom: 6px; }
   .print-page { break-after: page; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
   .print-page:last-child { break-after: auto; }
   .print-page img { display: block; max-width: 100%; max-height: 100vh; }
+  /* fixed paper: the image is placed in inches and may run past the edge (bleed) */
+  .print-page.print-page-fixed { display: block; position: relative; overflow: hidden; min-height: 0; break-inside: avoid; }
+  .print-page.print-page-fixed img { position: absolute; max-width: none; max-height: none; }
+  .print-root img { image-rendering: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .toast-act { margin-left: 10px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
 .w-num { flex: 0 0 62px; }
@@ -540,3 +544,77 @@ details.more[open] > summary { margin-bottom: 6px; }
 /* Install app: shown only where the browser can install or add the app */
 .install-app{display:none}
 .can-install .install-app{display:block}
+
+/* Grouped panels: one section at a time, so nothing needs scrolling */
+.grp-tabs { display: flex; width: 100%; margin: 2px 0 14px; flex: none; }
+.grp-tabs .seg-btn { flex: 1; min-width: 0; padding: 4px 4px; white-space: nowrap; }
+.grp-title { display: none; }
+.grp-page[hidden] { display: none !important; }
+.grp-page > .grp-cont:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.grp-page .el-toggles { margin-bottom: 12px; }
+
+/* Credit and support */
+.about { margin-top: 4px; padding-top: 0; border-top: 0; color: var(--ink-2); font-size: 13px; }
+.about p { margin: 0 0 10px; }
+.about .credit { font-size: 14px; color: var(--ink); }
+.about a { color: inherit; }
+.kofi-btn { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; margin: 2px 0 12px; border-radius: var(--r); background: #72a4f2; color: #fff !important; font-weight: 650; text-decoration: none; }
+.kofi-btn:hover { background: #5e93e6; }
+.kofi-btn img { width: 30px; height: 24px; display: block; }
+.kofi-top { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: var(--r); color: var(--ink-2); font-size: 13px; font-weight: 600; text-decoration: none; }
+.kofi-top:hover { background: var(--hover); color: var(--ink); }
+.kofi-top img { width: 20px; height: 16px; display: block; }
+.empty-credit { margin: 22px 0 0; font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.empty-credit a { color: var(--ink-2); }
+.kofi-inline { display: inline-flex; align-items: center; gap: 5px; }
+.kofi-inline img { width: 20px; height: 16px; }
+
+/* Print dialog */
+#dlgPrint { width: min(560px, calc(100vw - 24px)); }
+.pr-setup { margin: -2px 0 12px; }
+.pr-steps { margin: 8px 0 4px; padding-left: 20px; color: var(--ink-2); font-size: 12.5px; line-height: 1.5; }
+.pr-steps li { margin-bottom: 4px; }
+#prSummary { min-height: 2.6em; }
+#btnPrintOpen { gap: 6px; }
+@media (max-width: 900px) {
+  #btnPrintOpen span { display: none; }
+  #btnPrintOpen { padding: 6px 10px; }
+}
+
+/* Layout gallery sized to fit the panel (columns set in script) */
+.tpl-no-tag .tpl-tag { display: none; }
+.tpl-no-tag .tpl-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+.tpl-no-name .tpl-name { display: none; }
+.tpl-no-name .tpl { gap: 0; }
+.tpl-grid[data-cols="4"] .tpl-thumb canvas, .tpl-grid[data-cols="5"] .tpl-thumb canvas, .tpl-grid[data-cols="6"] .tpl-thumb canvas { box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+/* A selected back element gets the whole inspector; Done brings the tabs back */
+.insp-page:has(#elEditor:not([hidden])) > .grp-tabs,
+.insp-page:has(#elEditor:not([hidden])) > .grp-page { display: none !important; }
+@media (max-width: 900px) {
+  .tpl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px 8px !important; }
+  .tpl-tag { display: none; }
+  .tpl-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+}
+.tpl-tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 0; }
+.empty-credit .install-app { gap: 6px; }
+.can-install .empty-credit .install-app { display: inline-flex; }
+
+/* Touch screens: every control at least 40 px, with a 44 px hit area where the
+   drawing has to stay small */
+@media (pointer: coarse) {
+  .topbar .seg-btn { min-height: 40px; }
+  #btnPrintOpen, #btnExportOpen { min-height: 40px; min-width: 44px; justify-content: center; }
+  .topbar .icon-btn { min-width: 40px; min-height: 40px; }
+  .brand { min-height: 44px; min-width: 44px; }
+  .hud .icon-btn.sm, .hud-zoom, .hud-btn { min-width: 40px; min-height: 40px; }
+  .tl-act { position: relative; width: 26px; height: 26px; }
+  .tl-act::after { content: ""; position: absolute; inset: -9px; }
+  .tl-actions { gap: 8px; top: -10px; }
+}
+@media (max-width: 520px) {
+  #dlgPrint .field-row { flex-wrap: wrap; row-gap: 12px; }
+  #dlgPrint .field-row > .field.flex-1 { min-width: 140px; }
+  #dlgPrint .pr-wide > .field.flex-1 { flex-basis: 100%; }
+  #dlgPrint .dlg-actions .btn { flex: 1 1 auto; }
+}

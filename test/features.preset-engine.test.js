@@ -19,8 +19,8 @@ const nonBlank=(cv)=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.h
     return { fN:S.FRONT_PRESETS.length, bN:S.BACK_PRESETS.length, fOk:valid(S.FRONT_PRESETS,'front'), bOk:valid(S.BACK_PRESETS,'back'),
              fIds:S.FRONT_PRESETS.map(p=>p.id), bIds:S.BACK_PRESETS.map(p=>p.id) };
   });
-  ok('Front registry: 14 layouts + custom, valid schema', reg.fN===15 && reg.fOk, reg.fIds.join(','));
-  ok('Back registry: 11 layouts, valid schema', reg.bN===11 && reg.bOk, reg.bIds.join(','));
+  ok('Front registry: 20 layouts + custom, valid schema', reg.fN===21 && reg.fOk, reg.fIds.join(','));
+  ok('Back registry: 15 layouts, valid schema', reg.bN===15 && reg.bOk, reg.bIds.join(','));
 
   await page.click('#btnEmptyDemo');
   await page.waitForFunction(()=>window.PostcardPress&&PostcardPress.state.cards.length===3,null,{timeout:15000});

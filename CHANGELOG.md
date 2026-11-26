@@ -1,6 +1,35 @@
 # Changelog
 
-All notable changes to Postcard Press.
+All notable changes to Postcard Frame (called Postcard Press before 3.0).
+
+## [3.0.0] — 2026-11-26
+
+### Renamed
+- Postcard Press is now **Postcard Frame**. Saved projects, autosave and settings carry over unchanged.
+- New icon: a white postcard with a red stamp on a blue tile.
+- "Made by Brian Otieno (storitellah.com)" and a Ko-fi link with the Ko-fi logo on the start screen, in the top bar and under Setup → About.
+
+### Send to printer
+- New **Print** dialog with presets for Canon SELPHY, Epson, Canon PIXMA, HP and Brother photo printers, A4 and Letter card stock, and Bluetooth pocket printers, each with setup steps.
+- Pages are drawn at the printer's highest useful resolution (up to 720 ppi) and placed at exact paper size with borderless bleed, instead of the old 200 ppi.
+- Copies, card-size two-run printing (fronts, then backs), a test page, and Share to printer app for pocket printers.
+- Ctrl/Cmd+P opens the Print dialog.
+
+### Photo metadata
+- Exported JPG, PNG and PDF files keep the original Exif (camera, lens, exposure, date, GPS, artist, copyright), XMP and IPTC, with orientation and pixel size corrected. Kept in project files and autosave. Can be turned off in Export.
+
+### Layouts
+- Front (6 new, 21 total): Round Window, Arch, Ticket Stub, Postmarked, Kraft Frame, Square Print.
+- Back (4 new, 15 total): Photo Details, Studio Card, Season’s Greetings, Long Letter.
+
+### Screen fit
+- No scrolling on laptop and desktop screens from 1280 × 720 to 2560 × 1440: Setup and the edit panel are split into tabs, and the layout gallery picks its column count to fit.
+- Larger touch targets on phones; the Print dialog stacks on narrow screens.
+
+### Fixes
+- The Ko-fi logo is cached for offline use.
+- Section headings are plain text instead of small capitals.
+
 
 ## [2.0.0] — 2026-11-15
 

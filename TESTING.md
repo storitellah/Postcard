@@ -1,6 +1,23 @@
 # Testing
 
-Postcard Press is verified two ways: an automated headless-browser suite run against the real app, and a manual checklist.
+Postcard Frame is verified two ways: an automated headless-browser suite run against the real app, and a manual checklist.
+
+## Automated test report — v3.0.0 (Postcard Frame: printing, metadata, layouts, screen fit)
+
+Run: 2026-11-26 · Chromium (Playwright, headless) · desktop at eight screen sizes and iPhone emulation
+
+`test/features.print-metadata.test.js` (57 checks):
+
+- Name, credit, Ko-fi link with logo and Install app button
+- A photo with Exif (incl. GPS and Orientation 6), XMP and IPTC (`test/fixtures/meta-portrait.jpg`) keeps all three in exported JPG, PNG and PDF; orientation is 1 and pixel size matches the export; ImageMagick confirms the result independently; the real Download button, the "Keep photo metadata" switch, project files and autosave are covered
+- Printing with `window.print` replaced by a recorder: SELPHY postcard paper at 300 ppi with bleed past every edge, two runs (fronts then backs), Epson at 720 ppi, copies, true-size placement on larger paper, A4 sheets at 600 ppi, the test page, Ctrl+P
+- The 6 new front layouts in both orientations and the 4 new back layouts render and differ
+- No scrolling with every panel, tab and dialog open at 1512×860 (14-inch MacBook Pro), 2560×1300 (27-inch iMac), 1280×712, 1366×657, 1440×790, 1536×730, 1920×969 and 2560×1291
+- Phone: no page scroll, Print dialog fits, Share to printer app sends full-resolution JPEGs with metadata, A4 resolution capped for phone memory
+
+**Results:** v3.0 **57/57**, v2.0 redesign **27/27**, EXIF/QR **15/15**, presets **11/11**, print/postmark/tone **11/11**, core pipeline **8/8** — **129/129, no console errors.**
+
+The tests change files in `samples/`; run `git checkout -- samples/` afterwards.
 
 ## Automated test report — v2.0.0 (redesign, on-card editing, new layouts)
 
@@ -190,4 +207,4 @@ npm i playwright-core           # plus a Chromium binary
 node test.js                    # serves the folder on :8899 and drives the app
 ```
 
-The app exposes its engine at `window.PostcardPress` (render, export, PDF/ZIP builders, project I/O), so any test runner can drive it without private APIs.
+The app exposes its engine at `window.PostcardPress` (also `window.PostcardFrame`) (render, export, PDF/ZIP builders, project I/O), so any test runner can drive it without private APIs.

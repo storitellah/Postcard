@@ -27,6 +27,7 @@ const results=[]; const ok=(n,p,x='')=>{results.push({n,p});console.log((p?'PASS
   await page.click('#btnTheme');
   // QR toggle via UI
   await page.click('.insp-tab[data-page="back"]');
+  await page.click('.insp-page[data-page="back"] .grp-tabs .seg-btn:has-text("QR code")');
   await page.click('#bQrOn'); await page.waitForTimeout(300);
   const qrUi=await page.evaluate(()=>({controls:!document.getElementById('qrControls').hidden, hasQr:PostcardPress.state.cards[PostcardPress.state.sel].back.elements.some(e=>e.type==='qr')}));
   ok('QR toggle shows controls + adds element', qrUi.controls && qrUi.hasQr);

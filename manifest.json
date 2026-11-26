@@ -1,6 +1,6 @@
 {
-  "name": "Postcard Press",
-  "short_name": "Postcard Press",
+  "name": "Postcard Frame",
+  "short_name": "Postcard Frame",
   "description": "Turn your photographs into print-ready postcards, front and back. Runs in your browser; nothing is uploaded.",
   "start_url": "./index.html",
   "scope": "./",

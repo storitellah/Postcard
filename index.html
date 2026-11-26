@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="Postcard Press turns your photographs into print-ready postcards — front and back — right in the browser. Nothing is uploaded.">
+<meta name="description" content="Postcard Frame turns your photographs into print-ready postcards — front and back — right in the browser. Nothing is uploaded.">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Postcard Press">
-<title>Postcard Press — make postcards from your photos</title>
+<meta name="apple-mobile-web-app-title" content="Postcard Frame">
+<title>Postcard Frame — make postcards from your photos</title>
 <link rel="manifest" href="manifest.json">
 <script src="install.js" data-sw="none" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -24,7 +24,7 @@
 <script defer src="script.js"></script>
 </head>
 <body>
-<noscript><div class="noscript">Postcard Press needs JavaScript. Nothing you add is ever uploaded.</div></noscript>
+<noscript><div class="noscript">Postcard Frame needs JavaScript. Nothing you add is ever uploaded.</div></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -41,6 +41,7 @@
     <symbol id="i-guides" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6" y="6" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="i-expand" viewBox="0 0 20 20"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 20 20"><path d="M5.5 7.5V3h9v4.5M5.5 14H3.5V8.5A1 1 0 0 1 4.5 7.5h11a1 1 0 0 1 1 1V14h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="5.5" y="11.5" width="9" height="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-flip" viewBox="0 0 20 20"><path d="M3 7h11l-3-3M17 13H6l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -49,9 +50,9 @@
 
   <!-- ─────────── Top bar ─────────── -->
   <header class="topbar">
-    <a class="brand" id="brandHome" href="./" aria-label="Postcard Press home">
-      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4.5a1.5 1.5 0 0 0 0 3 1.5 1.5 0 0 0 0 3 1.5 1.5 0 0 0 0 3 1.5 1.5 0 0 0 0 3 1.5 1.5 0 0 0 0 3 1.5 1.5 0 0 0 0 3V25h22v-1.5a1.5 1.5 0 0 0 0-3 1.5 1.5 0 0 0 0-3 1.5 1.5 0 0 0 0-3 1.5 1.5 0 0 0 0-3 1.5 1.5 0 0 0 0-3 1.5 1.5 0 0 0 0-3V3H3v1.5Z" fill="var(--stamp)"/><rect x="7" y="7" width="14" height="14" fill="none" stroke="#fff" stroke-width="1.3"/><path d="m8.5 18.5 4-4.5 3 3 1.5-1.5 2.5 3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
-      <span class="brand-word">Postcard Press</span>
+    <a class="brand" id="brandHome" href="./" aria-label="Postcard Frame home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F45B5"/><rect x="7" y="14" width="50" height="36" rx="4" fill="#fff"/><rect x="40" y="19" width="12" height="14" fill="#F0442C"/><path d="M13 21h17M13 29h17M13 37h11" stroke="#1F45B5" stroke-width="4.2" stroke-linecap="round"/><path d="M36 43h16" stroke="#1F45B5" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="brand-word">Postcard Frame</span>
     </a>
 
     <div class="topbar-mid">
@@ -71,6 +72,8 @@
       <button class="icon-btn hide-sm" id="btnGuides" title="Trim &amp; safe-area guides (G)" aria-label="Toggle guides" aria-pressed="true"><svg><use href="#i-guides"/></svg></button>
       <button class="icon-btn" id="btnTheme" title="Dark / light (T)" aria-label="Toggle dark mode"><svg><use href="#i-moon"/></svg></button>
       <button class="icon-btn hide-sm" id="btnFullscreen" title="Focus on the card" aria-label="Focus mode"><svg><use href="#i-expand"/></svg></button>
+      <a class="kofi-top hide-sm" href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener" title="Support on Ko-fi"><img src="icons/ko-fi.webp" alt="" width="20" height="16"><span>Ko-fi</span></a>
+      <button class="btn btn-ghost" id="btnPrintOpen" title="Print (Ctrl+P)"><svg class="btn-ico"><use href="#i-print"/></svg><span>Print</span></button>
       <button class="btn btn-primary" id="btnExportOpen"><svg class="btn-ico"><use href="#i-export"/></svg><span>Export</span></button>
     </div>
   </header>
@@ -133,10 +136,10 @@
     </section>
 
     <!-- Setup -->
-    <section class="dpanel" data-panel="setup">
+    <section class="dpanel" data-panel="setup" data-groups>
       <header class="dpanel-head"><h2>Setup</h2></header>
 
-      <h3 class="grp">Card size</h3>
+      <h3 class="grp" data-tab="Card">Card size</h3>
       <div class="field"><label for="sizePreset">Size</label><select id="sizePreset"></select></div>
       <div class="seg w-full" role="group" aria-label="Orientation">
         <button class="seg-btn flex-1" id="orientLandscape" aria-pressed="true">Landscape</button>
@@ -149,12 +152,12 @@
       </div>
       <p class="hint mono" id="sizeInfo"></p>
 
-      <h3 class="grp">Print</h3>
+      <h3 class="grp grp-cont">Print</h3>
       <label class="check"><input type="checkbox" id="bleedOn" checked> Bleed <span class="hint-inline">0.125 in / 3 mm</span></label>
       <label class="check"><input type="checkbox" id="marksOn" checked> Crop marks on export</label>
       <label class="check"><input type="checkbox" id="safeOn" checked> Show the safe-area guide</label>
 
-      <h3 class="grp">You</h3>
+      <h3 class="grp" data-tab="You">You</h3>
       <p class="hint">Used for credits on every card. Leave a field empty and it is left off the printed card.</p>
       <div class="field"><label for="gPhotographer">Name</label><input type="text" id="gPhotographer" placeholder="e.g. Amina Otieno" autocomplete="name"></div>
       <div class="field"><label for="gProject">Project or series</label><input type="text" id="gProject" placeholder="e.g. Notes from the Coast"></div>
@@ -170,7 +173,7 @@
         <p class="hint" id="logoInfo">No logo yet.</p>
       </div>
 
-      <h3 class="grp">Project file</h3>
+      <h3 class="grp" data-tab="Files">Project file</h3>
       <div class="field"><label for="projectFileName">File name</label><input type="text" id="projectFileName" placeholder="project"></div>
       <div class="field-row">
         <button class="btn btn-ghost flex-1" id="btnSaveProject">Save .postcard</button>
@@ -178,17 +181,21 @@
       </div>
       <p class="hint">A <code>.postcard</code> file holds your photos and every setting. Your work also autosaves in this browser.</p>
 
-      <h3 class="grp">Saved designs</h3>
+      <h3 class="grp grp-cont">Saved designs</h3>
       <div class="field-row">
         <input type="text" id="presetName" placeholder="Name this design" class="flex-1" aria-label="Design name">
         <button class="btn btn-ghost" id="btnSavePreset">Save</button>
       </div>
       <div class="preset-list" id="presetList"></div>
 
+      <h3 class="grp" data-tab="About">About</h3>
       <div class="about">
-        <p>Postcard Press is made by <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a> and is free to use. Everything runs on your device.</p>
-        <p><a href="https://patreon.com/kiberastories" target="_blank" rel="noopener">Patreon</a> · <a href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener">Ko-fi</a> · <a href="mailto:brian@storitellah.com">Report a bug</a></p>
+        <p class="credit">Made by <a href="https://storitellah.com" target="_blank" rel="noopener">Brian Otieno (storitellah.com)</a></p>
+        <p>Postcard Frame is free to use. Your photos stay on this device.</p>
+        <a class="kofi-btn" href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener"><img src="icons/ko-fi.webp" alt="" width="30" height="24"><span>Support on Ko-fi</span></a>
+        <p class="about-links"><a href="https://patreon.com/kiberastories" target="_blank" rel="noopener">Patreon</a> · <a href="mailto:brian@storitellah.com">Email</a></p>
         <p class="install-app" data-install-app><button class="btn btn-ghost" type="button">Install app</button></p>
+        <p class="hint">Installed, it opens in its own window and works offline.</p>
       </div>
     </section>
   </aside>
@@ -213,6 +220,7 @@
           <button class="btn btn-primary btn-lg" id="btnEmptyUpload">Choose photos</button>
           <button class="btn btn-ghost btn-lg" id="btnEmptyDemo">See sample cards</button>
         </div>
+        <p class="empty-credit">Made by <a href="https://storitellah.com" target="_blank" rel="noopener">Brian Otieno (storitellah.com)</a> · <a class="kofi-inline" href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener"><img src="icons/ko-fi.webp" alt="" width="20" height="16">Support on Ko-fi</a><span class="install-app" data-install-app>· <button class="link-btn" type="button">Install app</button></span></p>
       </div>
     </div>
 
@@ -237,7 +245,7 @@
 
     <div class="insp-scroll">
       <!-- FRONT -->
-      <section class="insp-page active" data-page="front">
+      <section class="insp-page active" data-page="front" data-groups>
         <h3 class="grp first">Words</h3>
         <div class="field field-toggle"><label class="tgl"><input type="checkbox" id="fTitleOn"> Title</label><input type="text" id="fTitle" placeholder="Title of the photograph"></div>
         <div class="field field-toggle"><label class="tgl"><input type="checkbox" id="fCaptionOn"> Caption</label><input type="text" id="fCaption" placeholder="One line about it"></div>
@@ -283,7 +291,8 @@
           </div>
           <p class="hint" id="diptychInfo">This layout shows two photos side by side.</p>
         </div>
-        <div class="field"><label>Look</label><div class="chip-row" id="adjustModes" role="group" aria-label="Photo look"></div></div>
+        <h3 class="grp" data-tab="Look">Look</h3>
+        <div class="field"><div class="chip-row" id="adjustModes" role="group" aria-label="Photo look"></div></div>
         <div class="field-row">
           <div class="field flex-1"><label for="fExposure">Brightness <output id="fExposureOut" class="mono">0</output></label><input type="range" id="fExposure" min="0.6" max="1.5" step="0.01" value="1"></div>
           <div class="field flex-1"><label for="fContrast">Contrast <output id="fContrastOut" class="mono">0</output></label><input type="range" id="fContrast" min="0.6" max="1.6" step="0.01" value="1"></div>
@@ -295,7 +304,7 @@
           <button class="btn btn-ghost w-full" id="fAdjustReset">Reset brightness &amp; look</button>
         </details>
 
-        <h3 class="grp">Colour &amp; border</h3>
+        <h3 class="grp" data-tab="Colour">Colour &amp; border</h3>
         <div class="field" id="accentRow" hidden>
           <label>Layout colour</label>
           <div class="swatch-row" id="fAccentSwatches"></div>
@@ -319,7 +328,7 @@
           <input type="range" id="fBorderBottom" min="0" max="1.5" step="0.01" value="0">
         </div>
 
-        <h3 class="grp">Photo credit</h3>
+        <h3 class="grp" data-tab="Credit">Photo credit</h3>
         <div class="field-row">
           <div class="field flex-1"><label for="creditPlace">Where</label>
             <select id="creditPlace">
@@ -342,11 +351,11 @@
         </div>
         <div class="field" id="creditCustomRow" hidden><label for="creditCustom">Credit text</label><input type="text" id="creditCustom" placeholder="Photo: Your name"></div>
 
-        <button class="btn btn-ghost w-full apply-all" id="fApplyAll">Use this front on every card</button>
+        <button class="btn btn-ghost w-full apply-all grp-keep" id="fApplyAll">Use this front on every card</button>
       </section>
 
       <!-- BACK -->
-      <section class="insp-page" data-page="back">
+      <section class="insp-page" data-page="back" data-groups>
         <div id="elEditor" class="el-editor" hidden>
           <h3 class="grp first">Selected: <span id="elName">—</span></h3>
           <div class="field" id="elTextRow"><label for="elText">Text</label><textarea id="elText" rows="3"></textarea>
@@ -373,7 +382,7 @@
         <div class="field"><label for="bCaption">Heading</label><input type="text" id="bCaption" placeholder="Title or caption"></div>
         <div class="field"><label for="bStory">Message</label><textarea id="bStory" rows="4" placeholder="The story behind the picture, or a note to whoever gets it."></textarea></div>
 
-        <h3 class="grp">Stamp &amp; postmark</h3>
+        <h3 class="grp" data-tab="Stamp">Stamp &amp; postmark</h3>
         <div class="field"><label for="stampStyle">Stamp box</label>
           <select id="stampStyle">
             <option value="placeholder">Dashed "place stamp here"</option>
@@ -422,12 +431,10 @@
           <p class="hint">Keep dark on light and at least 2 cm wide so phones can read it.</p>
         </div>
 
-        <details class="more">
-          <summary>Show / hide parts</summary>
-          <div class="el-toggles" id="elToggles"></div>
-        </details>
+        <h3 class="grp" data-tab="Parts">Parts of the back</h3>
+        <div class="el-toggles" id="elToggles"></div>
         <button class="btn btn-ghost w-full" id="bAddText">Add a text box</button>
-        <button class="btn btn-ghost w-full apply-all" id="bApplyAll">Use this back on every card</button>
+        <button class="btn btn-ghost w-full apply-all grp-keep" id="bApplyAll">Use this back on every card</button>
       </section>
     </div>
   </aside>
@@ -469,6 +476,7 @@
   <div class="field-row checks">
     <label class="check"><input type="checkbox" id="expBleed" checked> Bleed</label>
     <label class="check"><input type="checkbox" id="expMarks" checked> Crop marks</label>
+    <label class="check" title="Camera, lens, date, location and copyright from the original file"><input type="checkbox" id="expMeta" checked> Keep photo metadata</label>
   </div>
   <details class="more">
     <summary>File names</summary>
@@ -489,8 +497,45 @@
   <p class="hint" id="expSummary"></p>
   <div class="dlg-actions">
     <button class="btn btn-ghost" id="btnDuplexPreview">Check duplex</button>
-    <button class="btn btn-ghost" id="btnPrint">Print…</button>
+    <button class="btn btn-ghost" id="btnPrint">Send to printer…</button>
     <button class="btn btn-primary" id="btnExport">Download</button>
+  </div>
+</dialog>
+
+<dialog id="dlgPrint" class="dlg" aria-labelledby="dlgPrintTitle">
+  <button class="dlg-close icon-btn" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="dlgPrintTitle">Print</h2>
+  <div class="field"><label for="prPrinter">Printer</label><select id="prPrinter"></select></div>
+  <details class="more pr-setup" id="prSetupBox">
+    <summary>Set up this printer</summary>
+    <ol class="pr-steps" id="prSteps"></ol>
+  </details>
+  <div class="field-row">
+    <div class="field flex-1"><label for="prPaper">Paper</label><select id="prPaper"></select></div>
+    <div class="field flex-1"><label for="prLayout">On each sheet</label>
+      <select id="prLayout"><option value="card">One card</option><option value="sheet">Several cards (A4 or Letter)</option></select>
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field flex-1"><label for="prScope">Cards</label><select id="prScope"><option value="current">This card</option><option value="all">All cards</option></select></div>
+    <div class="field flex-1"><label for="prSides">Sides</label><select id="prSides"><option value="both">Front and back</option><option value="front">Front only</option><option value="back">Back only</option></select></div>
+    <div class="field w-num"><label for="prCopies">Copies</label><input type="number" id="prCopies" min="1" max="50" step="1" value="1" inputmode="numeric"></div>
+  </div>
+  <div class="field-row pr-wide">
+    <div class="field flex-1"><label for="prQuality">Resolution</label><select id="prQuality"><option value="best">Highest</option><option value="300">300 ppi</option></select></div>
+    <div class="field flex-1" id="prDuplexRow"><label for="prDuplex">Back sides</label>
+      <select id="prDuplex"><option value="manual">Print backs after fronts</option><option value="long">Two-sided, flip on long edge</option><option value="short">Two-sided, flip on short edge</option></select>
+    </div>
+  </div>
+  <div class="field-row checks">
+    <label class="check"><input type="checkbox" id="prBorderless" checked> Borderless</label>
+    <label class="check"><input type="checkbox" id="prMarks"> Crop marks</label>
+  </div>
+  <p class="hint" id="prSummary"></p>
+  <div class="dlg-actions">
+    <button class="btn btn-ghost" id="prTest">Test page</button>
+    <button class="btn btn-ghost" id="prShare" hidden>Share to printer app</button>
+    <button class="btn btn-primary" id="prGo">Print</button>
   </div>
 </dialog>
 
